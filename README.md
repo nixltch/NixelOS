@@ -29,13 +29,13 @@ Loads FAT32 Read-only and LFN - You can see filesystem!
 NXBoot Screenshots
 -
 Terminal:
-![NXBoot Terminal](https://github.com/Dmutrashaa/NixelOS/blob/main/NXBoot/latest-pics/1792059227702.png)
+![NXBoot Terminal](https://github.com/nixltch/NixelOS/blob/main/NXBoot/latest-pics/1792059227702.png)
 
 Terminal loads:
-![NXBoot terminal loading](https://github.com/Dmutrashaa/NixelOS/blob/main/NXBoot/latest-pics/screenshot.png)
+![NXBoot terminal loading](https://github.com/nixltch/NixelOS/blob/main/NXBoot/latest-pics/screenshot.png)
 
 NXBoot boot error:
-![NXBoot Error screen](https://github.com/Dmutrashaa/NixelOS/blob/main/NXBoot/latest-pics/1791708996547.png)
+![NXBoot Error screen](https://github.com/nixltch/NixelOS/blob/main/NXBoot/latest-pics/1791708996547.png)
 
 
 
@@ -65,7 +65,7 @@ New features will be added soon...
 ****Our Socials****
 -
 Currently we have only Telegram and Discord. Also we have a website
-https://dmutrashaa.github.io/NixelOS/
+https://nixltch.github.io/NixelOS/
 
 https://discord.gg/epS2QGkJvP
 https://t.me/NixelOS
@@ -80,7 +80,7 @@ https://t.me/NixelOS
 -
 For today, full ready NixelOS is **not available**. We are working as hard we can. How it long will be use.
 But don't worry, project is not dead!...
-
+We alr have kernel, DE, apps support.
 ****What's that Source Code in Release?****
 -
 That's just files lol. You can't find there any real source code of NixelOS. Only NXBoot 😏
@@ -96,13 +96,13 @@ NixelOS like Windows has editions. You can see them there:
 |NixelOS Starter | Hey, try NixelOS? | NixelOS Pro | Best for bigger home work |
 ****Minimal Requirements****
 -
-*Currently NixelOS in works. We didn't made full kernel yet. But we have minimal requirements.*
+*Kernel is here! and we optimized it sooo much.*
 
 | Component | Requirement |
 |---|---|
 |CPU | Any x64 |
-|RAM | 16MB |
-|GPU | VGA 1024×768 Mode. 32/24 Colors |
+|RAM | More than 64MB |
+|GPU | RGB, 1280×720  or 1980×1080. 32/24 Colors |
 |Firmware |BIOS/UEFI |
 |Arch | X86-64 Only |
 
