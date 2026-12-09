@@ -19,7 +19,7 @@ Yes! NixelOS is almost free.  But on some big editions you need NXSuper Key, whi
 
 **About NXBoot bootloader**
 -
-![NXBoot logo](https://github.com/Dmutrashaa/NixelOS/blob/main/NXBoot/latest-pics/logo.jpg)
+![NXBoot logo](https://github.com/nixltch/NixelOS/blob/main/NXBoot/latest-pics/logo.jpg)
 NXBoot - It's a Open-Source Bootloader. You can use it freely!
 It has:
 
@@ -72,7 +72,7 @@ https://t.me/NixelOS
 
 ****Our Logo****
 -
-![NixelOS Logo](https://raw.githubusercontent.com/Dmutrashaa/NixelOS/main/NixelOS%20Site/picture-material/1791559441706.png)
+![NixelOS Logo](https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559441706.png)
 
 ***Yes, that's our logo what I made by myself lol***
 
