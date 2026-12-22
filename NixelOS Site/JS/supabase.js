@@ -858,7 +858,7 @@ export async function initFriendNotifications(uid, base = "./") {
       .subscribe();
   } catch (e) {}
 
-  setInterval(() => { if (!document.hidden) loadPending(true); }, 10000);
+  setInterval(() => { if (!document.hidden) loadPending(true); }, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadPending(true); });
   window.addEventListener("nixelos-langchange", renderFrNotifs);
   window.addEventListener("nixelos-notifs-change", renderFrNotifs);

@@ -10,7 +10,9 @@
 
   var css = [
     '.toplink:has(>svg:only-child){padding:8px;margin:-8px}',
-    '.news-card,.user-card,.chat-msg,.os-card,.faq-post{contain:layout style}',
+    '.news-card,.user-card,.chat-msg,.os-card,.faq-post,.hl-card,.cl-group{contain:layout style}',
+    '.news-card,.user-card,.faq-post{content-visibility:auto;contain-intrinsic-size:auto 260px}',
+    '.side-menu:not(.is-open),.nx-modal-bg:not(.open),.nx-rules-overlay:not(.on){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
     ':root[data-opt="max"] #particles{display:none!important}',
     ':root[data-opt="max"] *,:root[data-opt="max"] *::before,:root[data-opt="max"] *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}',
     ':root[data-opt="max"] .reveal,:root[data-opt="max"] .reveal-auto,:root[data-opt="max"] .page-heading,:root[data-opt="max"] .intro,:root[data-opt="max"] .download-card,:root[data-opt="max"] .telegram-note{opacity:1!important;transform:none!important;filter:none!important}',
@@ -50,7 +52,14 @@
     'mark.nx-hl{background:rgba(255,214,90,.75);color:#111;border-radius:3px;padding:0 2px;box-shadow:0 0 0 4px rgba(255,214,90,.35);transition:background .6s,box-shadow .6s}',
     'mark.nx-hl.fade{background:transparent;box-shadow:none;color:inherit}',
     '@media(max-width:620px){.nx-search{margin:0 8px}.nx-sbox input{font-size:16px}.topbar .brand-name{display:none}}',
-    '.nx-settings-trigger{width:100%;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit}',
+    '.side-menu .menu-links{display:grid;gap:12px;margin-top:30px}',
+    '.side-menu .menu-link{display:inline-flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:12px 18px;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--text);background:rgba(255,255,255,.05);text-decoration:none;font-size:15px;font-weight:600;transition:background 180ms ease,border-color 180ms ease,transform 180ms ease,color 180ms ease}',
+    '.side-menu .menu-link:hover,.side-menu .menu-link[aria-current="page"]{background:linear-gradient(135deg,rgba(102,120,255,.24),rgba(147,91,255,.18));border-color:rgba(151,166,255,.45);color:var(--text);transform:translateX(4px)}',
+    '.side-menu .menu-link svg{width:19px;height:19px;flex:none;opacity:.88;transition:transform 280ms cubic-bezier(.3,1.5,.5,1)}',
+    '.side-menu .menu-link:hover svg{transform:scale(1.1) rotate(-4deg)}',
+    ':root[data-theme="light"] .side-menu .menu-link{border-color:rgba(15,20,40,.12);background:rgba(15,20,40,.035);color:var(--text)}',
+    ':root[data-theme="light"] .side-menu .menu-link:hover,:root[data-theme="light"] .side-menu .menu-link[aria-current="page"]{background:linear-gradient(135deg,rgba(79,111,255,.16),rgba(147,91,255,.14));border-color:rgba(74,91,216,.42);color:#3d4cc7}',
+    '.nx-settings-trigger{text-align:left;cursor:pointer;font-family:inherit}',
     '.nx-modal-bg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(5,6,12,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity 280ms cubic-bezier(.2,.8,.2,1),visibility 280ms ease}',
     '.nx-modal-bg.open{opacity:1;visibility:visible}',
     '.nx-modal-card{width:min(490px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:22px;border:1px solid rgba(151,166,255,.32);background:linear-gradient(145deg,rgba(24,27,48,.97),rgba(13,15,26,.98));color:#f5f5f7;box-shadow:0 24px 70px rgba(0,0,0,.55);font-family:"Comfortaa",sans-serif;text-align:left;transform:translateY(20px) scale(.94);opacity:0;transition:transform 340ms cubic-bezier(.2,.85,.25,1),opacity 280ms ease,background 260ms ease,color 260ms ease,border-color 260ms ease;will-change:transform,opacity}',
@@ -112,7 +121,6 @@
     { f: 'index.html', t: { en: 'Home', ru: 'Главная', uk: 'Головна' }, d: { en: 'NixelOS main page, overview and socials', ru: 'Главная страница NixelOS, обзор и соцсети', uk: 'Головна сторінка NixelOS, огляд та соцмережі' } },
     { f: 'downloads.html', t: { en: 'Downloads', ru: 'Загрузки', uk: 'Завантаження' }, d: { en: 'Download NixelOS builds and changelogs', ru: 'Скачать сборки NixelOS и список изменений', uk: 'Завантажити збірки NixelOS та список змін' } },
     { f: 'news.html', t: { en: 'News', ru: 'Новости', uk: 'Новини' }, d: { en: 'Latest NixelOS and NXBoot updates', ru: 'Последние новости NixelOS и NXBoot', uk: 'Останні новини NixelOS та NXBoot' } },
-    { f: 'min-req.html', t: { en: 'Min. Requirements', ru: 'Мин. требования', uk: 'Мін. вимоги' }, d: { en: 'Minimum hardware requirements for NixelOS', ru: 'Минимальные требования к ПК для NixelOS', uk: 'Мінімальні вимоги до ПК для NixelOS' } },
     { f: 'faq.html', t: { en: 'FAQ', ru: 'FAQ', uk: 'FAQ' }, d: { en: 'Frequently asked questions about NixelOS', ru: 'Частые вопросы о NixelOS', uk: 'Часті запитання про NixelOS' } },
     { f: 'comunicate/Users.html', t: { en: 'Users', ru: 'Пользователи', uk: 'Користувачі' }, d: { en: 'NixelOS community members and friends', ru: 'Участники сообщества NixelOS и друзья', uk: 'Учасники спільноти NixelOS та друзі' } },
     { f: 'comunicate/chat.html', t: { en: 'OS Chat', ru: 'Чат ОС', uk: 'Чат ОС' }, d: { en: 'Live NixelOS community chat', ru: 'Живой чат сообщества NixelOS', uk: 'Живий чат спільноти NixelOS' } }
@@ -230,28 +238,25 @@
     { p: 0, l: 'uk', s: 'Скажи привіт NixelOS. Найкраща ОС з найкращими функціями майбутнього! Повна віддача від ПК.', w: 3 },
     { p: 0, l: 'uk', s: 'Про NixelOS — поєднує все найкраще з Windows, Linux та macOS.', w: 2 },
     { p: 0, l: 'uk', s: 'Наші соцмережі: Telegram та репозиторій GitHub. Станьте розробником NixelOS.', w: 2 },
-    { p: 1, l: 'en', s: 'Download NixelOS v0.1 Beta Kamaz Build 019, Build 018, Build 017, Build 015, Build 014, Build 013 images (.img).', w: 3 },
-    { p: 1, l: 'ru', s: 'Загрузки NixelOS v0.1 Beta Kamaz Build 019, Build 018, Build 017, Build 015, образы системы (.img).', w: 3 },
-    { p: 1, l: 'uk', s: 'Завантаження NixelOS v0.1 Beta Kamaz Build 019, Build 018, Build 017, Build 015, образи системи (.img).', w: 3 },
-    { p: 2, l: 'en', s: 'News: NXBoot UEFI boot support, NXBoot v0.8 NXMemDiag and NXDiagisk, FAT32 support, NixelOS v0.1 Beta.', w: 3 },
-    { p: 2, l: 'ru', s: 'Новости: загрузка NXBoot с UEFI, NXBoot v0.8 NXMemDiag и NXDiagisk, поддержка FAT32, NixelOS v0.1 Beta.', w: 3 },
-    { p: 2, l: 'uk', s: 'Новини: завантаження NXBoot з UEFI, NXBoot v0.8 NXMemDiag і NXDiagisk, підтримка FAT32, NixelOS v0.1 Beta.', w: 3 },
-    { p: 3, l: 'en', s: 'Minimum system requirements: CPU, RAM, disk space, BIOS and UEFI compatibility for NixelOS.', w: 3 },
-    { p: 3, l: 'ru', s: 'Минимальные системные требования: процессор, ОЗУ, диск, BIOS и UEFI для NixelOS.', w: 3 },
-    { p: 3, l: 'uk', s: 'Мінімальні системні вимоги: процесор, ОЗП, диск, BIOS та UEFI для NixelOS.', w: 3 },
-    { p: 4, l: 'en', s: 'FAQ: Frequently asked questions about installing, booting, and using NixelOS.', w: 3 },
-    { p: 4, l: 'ru', s: 'FAQ: Частые вопросы об установке, запуске и использовании NixelOS.', w: 3 },
-    { p: 4, l: 'uk', s: 'FAQ: Часті запитання про встановлення, запуск та використання NixelOS.', w: 3 },
-    { p: 5, l: 'en', s: 'NixelOS Users: community profiles, search users, add friends, incoming friend requests.', w: 3 },
-    { p: 5, l: 'ru', s: 'Пользователи NixelOS: профили сообщества, поиск участников, друзья и запросы в друзья.', w: 3 },
-    { p: 5, l: 'uk', s: 'Користувачі NixelOS: профілі спільноти, пошук учасників, друзі та запити в друзі.', w: 3 },
-    { p: 6, l: 'en', s: 'NixelOS Community Chat: live realtime discussion about builds, NXBoot, ideas, and feedback.', w: 3 },
-    { p: 6, l: 'ru', s: 'Чат сообщества NixelOS: живое обсуждение сборок, NXBoot, идей и отзывов.', w: 3 },
-    { p: 6, l: 'uk', s: 'Чат спільноти NixelOS: живе обговорення збірок, NXBoot, ідей та відгуків.', w: 3 }
+    { p: 1, l: 'en', s: 'Download NixelOS v0.3 Beta (Infinite Galaxy) latest image (.img), screenshots, and changelog.', w: 3 },
+    { p: 1, l: 'ru', s: 'Скачать NixelOS v0.3 Beta (Infinite Galaxy) последний образ (.img), скриншоты и список изменений.', w: 3 },
+    { p: 1, l: 'uk', s: 'Завантажити NixelOS v0.3 Beta (Infinite Galaxy) останній образ (.img), скріншоти та список змін.', w: 3 },
+    { p: 2, l: 'en', s: 'News: NixelOS updates, kernel, NXBoot UEFI support, NXMemDiag and NXDiagisk.', w: 3 },
+    { p: 2, l: 'ru', s: 'Новости: обновления NixelOS, ядро, загрузка NXBoot с UEFI, NXMemDiag и NXDiagisk.', w: 3 },
+    { p: 2, l: 'uk', s: 'Новини: оновлення NixelOS, ядро, завантаження NXBoot з UEFI, NXMemDiag і NXDiagisk.', w: 3 },
+    { p: 3, l: 'en', s: 'FAQ: Frequently asked questions about installing, booting, and using NixelOS.', w: 3 },
+    { p: 3, l: 'ru', s: 'FAQ: Частые вопросы об установке, запуске и использовании NixelOS.', w: 3 },
+    { p: 3, l: 'uk', s: 'FAQ: Часті запитання про встановлення, запуск та використання NixelOS.', w: 3 },
+    { p: 4, l: 'en', s: 'NixelOS Users: community profiles, search users, add friends, incoming friend requests.', w: 3 },
+    { p: 4, l: 'ru', s: 'Пользователи NixelOS: профили сообщества, поиск участников, друзья и запросы в друзья.', w: 3 },
+    { p: 4, l: 'uk', s: 'Користувачі NixelOS: профілі спільноти, пошук учасників, друзі та запити в друзі.', w: 3 },
+    { p: 5, l: 'en', s: 'NixelOS Community Chat: live realtime discussion about NixelOS builds, kernel, ideas, and feedback.', w: 3 },
+    { p: 5, l: 'ru', s: 'Чат сообщества NixelOS: живое обсуждение сборок NixelOS, ядра, идей и отзывов.', w: 3 },
+    { p: 5, l: 'uk', s: 'Чат спільноти NixelOS: живе обговорення збірок NixelOS, ядра, ідей та відгуків.', w: 3 }
   ];
 
   var SKIP_KEY = /^(nav|lang|open|close|back|theme|logo|menu|acc|foot|aria|or|sClose|sDel)/i;
-  var CACHE_KEY = 'nx-search-v2';
+  var CACHE_KEY = 'nx-search-v3';
 
   function lang() {
     var l = null;
@@ -301,8 +306,8 @@
       return;
     }
     _langAnimBusy = true;
-    var shown = { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' };
-    var hidden = { opacity: 0, transform: 'translateY(-8px)', filter: 'blur(5px)' };
+    var shown = { opacity: 1, transform: 'translateY(0)' };
+    var hidden = { opacity: 0, transform: 'translateY(-8px)' };
     var outs = [], applied = false;
     try {
       outs = items.map(function (el) {
@@ -317,7 +322,7 @@
       var newItems = collectAnimItems();
       var ins = newItems.map(function (el, i) {
         return el.animate(
-          [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(5px)' }, shown],
+          [{ opacity: 0, transform: 'translateY(10px)' }, shown],
           { duration: 460, delay: Math.min(i * 28, 340), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
         );
       });
@@ -946,7 +951,145 @@
   }
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+
+  function initNxParticles() {
+    var canvas = document.getElementById('particles');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'particles';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78';
+      document.body.insertBefore(canvas, document.body.firstChild);
+    }
+    var ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    if (!ctx) return;
+
+    var colors = ['79, 111, 255', '147, 91, 255', '73, 177, 255'];
+    var sprites = {};
+    function getSprite(color, r) {
+      var rr = Math.max(2, Math.round(r));
+      var key = color + '|' + rr;
+      if (sprites[key]) return sprites[key];
+      var half = rr + 24;
+      var size = half * 2;
+      var c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      var g = c.getContext('2d');
+      var grad = g.createRadialGradient(half, half, rr * 0.25, half, half, half);
+      grad.addColorStop(0, 'rgba(' + color + ', 0.92)');
+      grad.addColorStop(Math.min(0.45, rr / half), 'rgba(' + color + ', 0.62)');
+      grad.addColorStop(0.7, 'rgba(' + color + ', 0.16)');
+      grad.addColorStop(1, 'rgba(' + color + ', 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, size, size);
+      return (sprites[key] = { c: c, half: half });
+    }
+
+    var particles = [];
+    var width = 0, height = 0, lastW = 0, lastH = 0;
+    var rafId = 0, lastTs = 0, extPaused = false;
+    var isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var frameStep = isCoarse ? (1000 / 24) : (1000 / 30);
+
+    function shouldRun() {
+      if (document.hidden || extPaused) return false;
+      var opt = getOptLevel();
+      if (opt === 'max' || opt === 'high') return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      return true;
+    }
+
+    function resize(force) {
+      var w = window.innerWidth || 1;
+      var h = window.innerHeight || 1;
+      if (!force && isCoarse && w === lastW && Math.abs(h - lastH) < 110) return;
+      lastW = w;
+      lastH = h;
+      width = w;
+      height = h;
+      canvas.width = w;
+      canvas.height = h;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      var maxCount = isCoarse ? 22 : 34;
+      var count = Math.min(maxCount, Math.max(14, Math.floor(w / 36)));
+      particles = new Array(count);
+      for (var i = 0; i < count; i++) {
+        var r = 2 + Math.random() * 5;
+        var col = colors[Math.floor(Math.random() * colors.length)];
+        particles[i] = {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vy: (0.12 + Math.random() * 0.38) * 60,
+          vx: ((Math.random() - 0.5) * 0.22) * 60,
+          alpha: 0.12 + Math.random() * 0.28,
+          sp: getSprite(col, r)
+        };
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function tick(ts) {
+      if (!shouldRun()) {
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+      if (lastTs && (ts - lastTs) < frameStep) return;
+      var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : (frameStep / 1000);
+      lastTs = ts;
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.y -= p.vy * dt;
+        p.x += p.vx * dt;
+        if (p.y < -18) { p.y = height + 18; p.x = Math.random() * width; }
+        if (p.x < -18) p.x = width + 18;
+        else if (p.x > width + 18) p.x = -18;
+        ctx.globalAlpha = p.alpha;
+        ctx.drawImage(p.sp.c, (p.x - p.sp.half) | 0, (p.y - p.sp.half) | 0);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function start() {
+      if (!shouldRun()) {
+        stop();
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      if (!rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    window.nxPauseParticles = function (paused) {
+      extPaused = !!paused;
+      if (extPaused) stop();
+      else start();
+    };
+
+    var rTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(function () { resize(false); }, 160);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    window.addEventListener('nixelos-optchange', start);
+    resize(true);
+    start();
+  }
+
   ready(function () {
+    initNxParticles();
     mountSearch();
     mountSettingsTab();
     bindGlobalSync();
