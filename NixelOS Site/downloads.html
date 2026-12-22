@@ -104,6 +104,21 @@
     .cl-empty{margin:0;color:var(--muted);font-size:14.5px;opacity:.75}
     .cl-status{font-size:12px;color:var(--muted);opacity:.78}
 
+
+    .req-card{border:1px solid var(--card-border);border-radius:24px;background:var(--card-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 46px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);overflow:hidden}
+    .req-table{width:100%;border-collapse:collapse;text-align:left;font-size:14.5px;line-height:1.55}
+    .req-table thead th{padding:16px 20px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#c9d4ff;background:rgba(102,120,255,.11);border-bottom:1px solid rgba(255,255,255,.1)}
+    .req-table thead th:nth-child(1){width:24%}
+    .req-table thead th:nth-child(2){width:36%}
+    .req-table thead th:nth-child(3){width:40%;color:#7ef2b5}
+    .req-table tbody tr{border-bottom:1px solid rgba(255,255,255,.07);transition:background 160ms ease}
+    .req-table tbody tr:last-child{border-bottom:0}
+    .req-table tbody tr:hover{background:rgba(255,255,255,.035)}
+    .req-table tbody th,.req-table tbody td{padding:14px 20px;vertical-align:top}
+    .req-table tbody th{font-weight:700;color:var(--text)}
+    .req-table tbody td{color:var(--muted)}
+    .req-table tbody td:last-child{color:var(--text)}
+
     .telegram-note{margin:34px auto 0;max-width:640px;color:var(--muted);font-size:14.5px;line-height:1.65;text-align:center}
     .telegram-note a{color:#a8b4ff;font-weight:700;text-decoration:none}
     .telegram-note a:hover{text-decoration:underline}
@@ -131,7 +146,11 @@
     :root[data-theme="light"] .side-menu{border-left-color:rgba(20,24,60,.14);background:rgba(250,251,255,.86);box-shadow:-24px 0 68px rgba(20,24,60,.2)}
     :root[data-theme="light"] .menu-link:hover,:root[data-theme="light"] .menu-link[aria-current="page"]{color:#4a5bd8}
     :root[data-theme="light"] .menu-account{border-color:rgba(20,24,60,.16);background:rgba(20,24,60,.06)}
-    :root[data-theme="light"] .dl-hero,:root[data-theme="light"] .changelog-card,:root[data-theme="light"] .shots-collage-wrap{box-shadow:0 16px 42px rgba(28,36,80,.1)}
+    :root[data-theme="light"] .dl-hero,:root[data-theme="light"] .changelog-card,:root[data-theme="light"] .shots-collage-wrap,:root[data-theme="light"] .req-card{box-shadow:0 16px 42px rgba(28,36,80,.1)}
+    :root[data-theme="light"] .req-table thead th{background:rgba(79,111,255,.08);color:#3c52d6;border-bottom-color:rgba(15,20,40,.1)}
+    :root[data-theme="light"] .req-table thead th:nth-child(3){color:#11834c}
+    :root[data-theme="light"] .req-table tbody tr{border-bottom-color:rgba(15,20,40,.08)}
+    :root[data-theme="light"] .req-table tbody tr:hover{background:rgba(79,111,255,.04)}
     :root[data-theme="light"] .dl-kicker{color:#3c52d6;background:rgba(79,111,255,.1);border-color:rgba(79,111,255,.26)}
     :root[data-theme="light"] .cl-group{background:rgba(79,111,255,.04);border-color:rgba(15,20,40,.08)}
     :root[data-theme="light"] .cl-group--added .cl-pill{background:rgba(18,166,94,.14);color:#11834c}
@@ -146,6 +165,17 @@
       .shot-tile{flex:0 0 74%;aspect-ratio:16/10;scroll-snap-align:start}
       .shots-collage:hover .shot-tile,.shots-collage .shot-tile:hover{flex:0 0 74%;filter:none}
       .shot-expand{opacity:.85;transform:none}
+      .req-card{border-radius:20px}
+      .req-table thead{display:none}
+      .req-table,.req-table tbody,.req-table tr,.req-table th,.req-table td{display:block;width:100%}
+      .req-table tbody tr{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+      :root[data-theme="light"] .req-table tbody tr{border-bottom-color:rgba(15,20,40,.1)}
+      .req-table tbody th{padding:0 0 8px;font-size:15px}
+      .req-table tbody td{padding:5px 0;font-size:13.5px}
+      .req-table tbody td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#9fb2ff;margin-bottom:2px}
+      .req-table tbody td:last-child::before{color:#6ef2a8}
+      :root[data-theme="light"] .req-table tbody td::before{color:#3c52d6}
+      :root[data-theme="light"] .req-table tbody td:last-child::before{color:#11834c}
       .dl-btn{width:100%}
       .lb-nav{width:40px;height:40px}
     }
@@ -244,6 +274,25 @@
     </div>
     <div class="changelog-card">
       <div class="cl-groups" id="changelog-body"></div>
+    </div>
+  </section>
+
+  <section class="dl-section" aria-labelledby="req-title">
+    <div class="dl-section-head">
+      <h2 class="dl-section-title" id="req-title" data-i18n="reqTitle">System Requirements</h2>
+      <span class="dl-section-hint" data-i18n="reqHint">Minimum and recommended specifications</span>
+    </div>
+    <div class="req-card">
+      <table class="req-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="reqColComponent">Component</th>
+            <th scope="col" data-i18n="reqColMin">Minimum</th>
+            <th scope="col" data-i18n="reqColRec">Recommended</th>
+          </tr>
+        </thead>
+        <tbody id="req-body"></tbody>
+      </table>
     </div>
   </section>
 
@@ -377,6 +426,11 @@ const translations = {
     shotsTitle: 'OS Screenshots',
     shotsHint: 'Click any screenshot for fullscreen view',
     changelogTitle: 'Changelog',
+    reqTitle: 'System Requirements',
+    reqHint: 'Minimum and recommended specifications',
+    reqColComponent: 'Component',
+    reqColMin: 'Minimum',
+    reqColRec: 'Recommended',
     otherBuilds: 'Want to see other builds? Check out our Telegram for more versions!',
     navHome: 'Home', navDownloads: 'Downloads', navNews: 'News', navFaq: 'FAQ', navUsers: 'Users', navChat: 'OS Chat', navAccount: 'Log in / Sign up',
     openMenu: 'Open menu', closeMenu: 'Close menu',
@@ -393,6 +447,11 @@ const translations = {
     shotsTitle: 'Скриншоты ОС',
     shotsHint: 'Нажмите на скриншот для полноэкранного просмотра',
     changelogTitle: 'Список изменений',
+    reqTitle: 'Системные требования',
+    reqHint: 'Минимальные и рекомендуемые характеристики',
+    reqColComponent: 'Компонент',
+    reqColMin: 'Минимальные',
+    reqColRec: 'Рекомендуемые',
     otherBuilds: 'Хотите посмотреть другие сборки? Загляните в наш Telegram — там есть другие версии!',
     navHome: 'Главная', navDownloads: 'Загрузки', navNews: 'Новости', navFaq: 'FAQ', navUsers: 'Пользователи', navChat: 'Чат ОС', navAccount: 'Войти / Регистрация',
     openMenu: 'Открыть меню', closeMenu: 'Закрыть меню',
@@ -409,6 +468,11 @@ const translations = {
     shotsTitle: 'Скріншоти ОС',
     shotsHint: 'Натисніть на скріншот для повноекранного перегляду',
     changelogTitle: 'Список змін',
+    reqTitle: 'Системні вимоги',
+    reqHint: 'Мінімальні та рекомендовані характеристики',
+    reqColComponent: 'Компонент',
+    reqColMin: 'Мінімальні',
+    reqColRec: 'Рекомендовані',
     otherBuilds: 'Хочеш побачити інші збірки? Завітай до нашого Telegram — там є інші версії!',
     navHome: 'Головна', navDownloads: 'Завантаження', navNews: 'Новини', navFaq: 'FAQ', navUsers: 'Користувачі', navChat: 'Чат ОС', navAccount: 'Увійти / Реєстрація',
     openMenu: 'Відкрити меню', closeMenu: 'Закрити меню',
@@ -420,6 +484,62 @@ const translations = {
     next: 'Наступний'
   }
 };
+
+const SYSTEM_REQUIREMENTS = {
+  en: [
+    ['Processor (CPU)', 'x86-64 (64-bit), 1 core, SSE2', 'x86-64, 2+ cores (or KVM/hardware virtualization), SSSE3 / AVX2'],
+    ['Memory (RAM)', '256 MB', '512 MB – 1 GB'],
+    ['Storage', '128 MB (system image — 92 MB), IDE / SATA', '512 MB – 2 GB+, NVMe / SATA (AHCI) / VirtIO-BLK'],
+    ['Graphics & Display', 'VESA VBE / Bochs VBE, 1024×768, 32-bit', 'VirtIO-GPU or VMware SVGA II, 1280×720 – 1920×1080 (Full HD), 32-bit'],
+    ['Boot (Firmware)', 'Legacy BIOS (MBR)', 'Legacy BIOS (MBR)'],
+    ['Network', 'Optional', 'VirtIO-NET or RTL8139 (for OTA updates and networking)'],
+    ['Audio', 'Optional', "AC'97 (Intel ICH / compatible)"],
+    ['Input', 'PS/2 or USB keyboard and mouse', 'PS/2 or USB keyboard and mouse']
+  ],
+  ru: [
+    ['Процессор (CPU)', 'x86-64 (64-бит), 1 ядро, SSE2', 'x86-64, 2+ ядра (или KVM/аппаратная виртуализация), SSSE3 / AVX2'],
+    ['Оперативная память (RAM)', '256 МБ', '512 МБ – 1 ГБ'],
+    ['Накопитель', '128 МБ (образ системы — 92 МБ), IDE / SATA', '512 МБ – 2 ГБ+, NVMe / SATA (AHCI) / VirtIO-BLK'],
+    ['Графика и дисплей', 'VESA VBE / Bochs VBE, 1024×768, 32-bit', 'VirtIO-GPU или VMware SVGA II, 1280×720 – 1920×1080 (Full HD), 32-bit'],
+    ['Загрузка (Firmware)', 'Legacy BIOS (MBR)', 'Legacy BIOS (MBR)'],
+    ['Сеть', 'Не обязательно', 'VirtIO-NET или RTL8139 (для OTA-обновлений и сети)'],
+    ['Звук', 'Не обязательно', "AC'97 (Intel ICH / совместимый)"],
+    ['Ввод', 'PS/2 или USB клавиатура и мышь', 'PS/2 или USB клавиатура и мышь']
+  ],
+  uk: [
+    ['Процесор (CPU)', 'x86-64 (64-біт), 1 ядро, SSE2', 'x86-64, 2+ ядра (або KVM/апаратна віртуалізація), SSSE3 / AVX2'],
+    ["Оперативна пам'ять (RAM)", '256 МБ', '512 МБ – 1 ГБ'],
+    ['Накопичувач', '128 МБ (образ системи — 92 МБ), IDE / SATA', '512 МБ – 2 ГБ+, NVMe / SATA (AHCI) / VirtIO-BLK'],
+    ['Графіка та дисплей', 'VESA VBE / Bochs VBE, 1024×768, 32-bit', 'VirtIO-GPU або VMware SVGA II, 1280×720 – 1920×1080 (Full HD), 32-bit'],
+    ['Завантаження (Firmware)', 'Legacy BIOS (MBR)', 'Legacy BIOS (MBR)'],
+    ['Мережа', "Не обов'язково", 'VirtIO-NET або RTL8139 (для OTA-оновлень і мережі)'],
+    ['Звук', "Не обов'язково", "AC'97 (Intel ICH / сумісний)"],
+    ['Ввід', 'PS/2 або USB клавіатура та миша', 'PS/2 або USB клавіатура та миша']
+  ]
+};
+
+function renderRequirements() {
+  const tbody = document.getElementById('req-body');
+  if (!tbody) return;
+  const rows = SYSTEM_REQUIREMENTS[currentLang] || SYSTEM_REQUIREMENTS.en;
+  const minLbl = t('reqColMin');
+  const recLbl = t('reqColRec');
+  tbody.innerHTML = '';
+  rows.forEach(([comp, minVal, recVal]) => {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = comp;
+    const tdMin = document.createElement('td');
+    tdMin.setAttribute('data-label', minLbl);
+    tdMin.textContent = minVal;
+    const tdRec = document.createElement('td');
+    tdRec.setAttribute('data-label', recLbl);
+    tdRec.textContent = recVal;
+    tr.append(th, tdMin, tdRec);
+    tbody.appendChild(tr);
+  });
+}
 
 let currentLang = 'en';
 let parsedRelease = null;
@@ -685,6 +805,7 @@ async function fetchRepoScreenshots() {
     if (imgs.length) {
       screenshots = imgs.map(x => x.download_url);
       renderScreenshots();
+  renderRequirements();
     }
   } catch (e) {}
 }
