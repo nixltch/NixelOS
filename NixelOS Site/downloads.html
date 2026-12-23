@@ -242,7 +242,7 @@
 <main>
   <section class="dl-hero" aria-labelledby="release-title">
     <div class="dl-kicker"><span class="dl-kicker-dot" aria-hidden="true"></span><span data-i18n="latestBadge">Latest Release</span></div>
-    <h1 class="dl-title" id="release-title">NixelOS v0.3 Beta (Infinite Galaxy) - Build 025</h1>
+    <h1 class="dl-title" id="release-title">NixelOS v0.3 Beta (Infinite Galaxy) - Build 026</h1>
     <p class="dl-features" id="release-features"></p>
     <div class="dl-actions">
       <a class="dl-btn" id="download-btn" href="https://github.com/nixltch/NixelOS/releases/download/nos-download/NixelOS-V03-Latest.img">
@@ -325,88 +325,58 @@ const WHATS_NEW_URL = 'https://github.com/' + REPO + '/releases/download/' + REL
 const RELEASE_API_URL = 'https://api.github.com/repos/' + REPO + '/releases/tags/' + RELEASE_TAG;
 
 const FALLBACK_WHATS_NEW = `ENG
-NixelOS v0.3 Beta (Infinite Galaxy) - Build 025.
+NixelOS v0.3 Beta (Infinite Galaxy) - Build 026.
 Features of this update: Big Build, Pre-Updated OTA.
 
 What's new?
 
 Added:
-• More customization settings.
-• New app NIxtall - Installs NixelOS.
-• New app - Terminal
-• Added kernel shell
-• Added networking
-• Added OTA Updates
-• New window lamp effect
-• Fixed bugs
-• Now, kernel is more stable
-• Improved lightweight of the OS
-• Added fast settings (Alt + +/N/– - More sound/Less sound/Do not disturb on/off.)
-• Improved apps
-• Improved settings app
-• More of other...
+• Panels & Dock Upgrades: Added a setting to hide the dock and fixed panel issues.
 
 Changed:
-• Updated OOBE
-• Improved NixelBootManager.
+• Fixed critical bugs.
+• OS Optimization: Your OS is now faster and better.
+• NIxstall Stability Fix: Fixed a kernel Page Fault crash when clicking rapidly in NIxstall.
+• Updated animations.
+• Fixed the GoBackOS recovery component.
 
 Deleted:
 –
 
 UKR
-NixelOS v0.3 Beta (Infinite Galaxy) — Build 025.
+NixelOS v0.3 Beta (Infinite Galaxy) — Build 026.
 Особливості цього оновлення: Велика збірка (Big Build), попередньо оновлене OTA.
 Що нового?
 
 Додано:
 
-• Більше налаштувань персоналізації.
-• Новий додаток NIxtall — встановлює NixelOS.
-• Новий додаток — Термінал.
-• Додано оболонку ядра (kernel shell).
-• Додано підтримку мережі.
-• Додано OTA-оновлення.
-• Новий ефект «лампи» для вікон.
-• Виправлено помилки.
-• Тепер ядро працює стабільніше.
-• Покращено легковажність ОС.
-• Додано швидкі налаштування (Alt + +/N/– — Збільшити гучність / Зменшити гучність / Увімкнути або вимкнути режим «Не турбувати»).
-• Покращено додатки.
-• Покращено додаток «Налаштування».
-• Та багато іншого...
+• Покращення панелей і док-панелі: Додано налаштування приховування док-панелі та виправлено проблеми з панелями.
 
 Змінено:
-• Оновлено OOBE.
-• Покращено NixelBootManager.
+• Виправлено критичні помилки.
+• Оптимізація ОС: Ваша ОС тепер працює швидше та краще.
+• Виправлення стабільності NIxstall: Виправлено збій ядра (Page Fault) під час швидкого клікання в NIxstall.
+• Оновлено анімації.
+• Виправлено компонент відновлення GoBackOS.
 
 Видалено:
 
 –
 
 RUS
-NixelOS v0.3 Beta (Infinite Galaxy) — Build 025.
+NixelOS v0.3 Beta (Infinite Galaxy) — Build 026.
 Особенности этого обновления: Большая сборка (Big Build), предварительно обновлённое OTA.
 Что нового?
 
 Добавлено:
-• Больше настроек персонализации.
-• Новое приложение NIxtall — устанавливает NixelOS.
-• Новое приложение — Терминал.
-• Добавлена оболочка ядра (kernel shell).
-• Добавлена поддержка сети.
-• Добавлены OTA-обновления.
-• Новый эффект «лампы» для окон.
-• Исправлены ошибки.
-• Теперь ядро работает стабильнее.
-• Улучшена легковесность ОС.
-• Добавлены быстрые настройки (Alt + +/N/– — Громче / Тише / Вкл. или выкл. режим «Не беспокоить»).
-• Улучшены приложения.
-• Улучшено приложение «Настройки».
-• И многое другое...
+• Улучшения панелей и док-панели: Добавлена настройка скрытия док-панели и исправлены проблемы с панелями.
 
 Изменено:
-• Обновлён OOBE.
-• Улучшен NixelBootManager.
+• Исправлены критические ошибки.
+• Оптимизация ОС: Ваша ОС теперь работает быстрее и лучше.
+• Исправление стабильности NIxstall: Исправлен сбой ядра (Page Fault) при быстрых кликах в NIxstall.
+• Обновлены анимации.
+• Исправлен компонент восстановления GoBackOS.
 
 Удалено:
 –`;
@@ -743,8 +713,9 @@ document.addEventListener('keydown', e => {
 });
 
 async function fetchWhatsNewLive() {
+  const cacheKey = 'nx-whats-new-v2';
   try {
-    const cached = sessionStorage.getItem('nx-whats-new-v1');
+    const cached = sessionStorage.getItem(cacheKey);
     if (cached && cached.length > 40) {
       rawWhatsNew = cached;
       parsedRelease = parseWhatsNew(rawWhatsNew);
@@ -753,10 +724,11 @@ async function fetchWhatsNewLive() {
     }
   } catch (e) {}
 
+  const busted = WHATS_NEW_URL + '?t=' + Date.now();
   const urls = [
-    WHATS_NEW_URL,
-    'https://corsproxy.io/?url=' + encodeURIComponent(WHATS_NEW_URL),
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(WHATS_NEW_URL)
+    busted,
+    'https://corsproxy.io/?url=' + encodeURIComponent(busted),
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(busted)
   ];
   for (let i = 0; i < urls.length; i++) {
     try {
@@ -767,7 +739,7 @@ async function fetchWhatsNewLive() {
         rawWhatsNew = txt;
         parsedRelease = parseWhatsNew(txt);
         isLiveSynced = true;
-        try { sessionStorage.setItem('nx-whats-new-v1', txt); } catch (er) {}
+        try { sessionStorage.setItem(cacheKey, txt); } catch (er) {}
         renderReleaseInfo();
         return;
       }
@@ -805,7 +777,6 @@ async function fetchRepoScreenshots() {
     if (imgs.length) {
       screenshots = imgs.map(x => x.download_url);
       renderScreenshots();
-  renderRequirements();
     }
   } catch (e) {}
 }
@@ -845,6 +816,7 @@ function applyLang(lang) {
   lbNext.setAttribute('aria-label', t('next'));
   renderReleaseInfo();
   renderScreenshots();
+  renderRequirements();
   if (lightbox.classList.contains('open')) updateLightbox();
   window.dispatchEvent(new CustomEvent('nixelos-langchange', { detail: { lang } }));
 }
