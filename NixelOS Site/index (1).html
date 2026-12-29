@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="google-site-verification" content="Y8yav0zFD79UsYuIR6f3dZnWDgVaTLSIaDIRphx4CQU">
+  <title>NixelOS — OS of the Future...</title>
+  <meta name="description" content="NixelOS is a simple, fast, and ultra-lightweight operating system. It's clean, modern, and highly customizable!">
+  <meta name="application-name" content="NixelOS">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png">
+  <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NixelOS">
+  <meta property="og:title" content="NixelOS — OS of the Future...">
+  <meta property="og:description" content="NixelOS is a simple, fast, and ultra-lightweight operating system. It's clean, modern, and highly customizable!">
+  <meta property="og:image" content="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NixelOS — OS of the Future...">
+  <meta name="twitter:description" content="NixelOS is a simple, fast, and ultra-lightweight operating system. It's clean, modern, and highly customizable!">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NixelOS","url":"https://nixltch.github.io/NixelOS/"}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("nixelos-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090a0e;
+      --panel: rgba(17, 18, 24, 0.68);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #b9bbc7;
+      --option-bg: #14162a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scrollbar-width: thin; scrollbar-color: rgba(143,155,255,.5) transparent; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Comfortaa", system-ui, sans-serif;
+      transition: background-color 300ms ease, color 300ms ease;
+    }
+
+    body { min-height: 100vh; overflow-x: hidden; position: relative; padding-top: 62px; }
+    ::selection { background: rgba(143,155,255,.38); color: inherit; }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .78;
+    }
+
+    .topbar, main, .about-section, .highlights-section, .social-section, .status-section, .help-section { position: relative; z-index: 1; }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 62px;
+      padding: 10px clamp(14px, 3.5vw, 38px);
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(10px) brightness(0.78);
+      backdrop-filter: blur(7.5px) brightness(0.78);
+      justify-content: space-between;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { display: block; width: 36px; height: 36px; object-fit: contain; flex: 0 0 auto; transition: transform 420ms cubic-bezier(.3,1.5,.5,1); }
+    .brand:hover img { transform: rotate(-8deg) scale(1.08); }
+    .brand-name { font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; }
+
+    .menu-toggle, .menu-close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      -webkit-backdrop-filter: blur(8.5px);
+      backdrop-filter: blur(8.5px);
+      font: 700 22px/1 "Comfortaa", sans-serif;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, transform 220ms ease;
+    }
+    .menu-toggle:hover, .menu-close:hover { background: rgba(128,112,255,.18); border-color: rgba(150,140,255,.38); }
+    .menu-toggle:active, .menu-close:active { transform: scale(.94); }
+    .menu-toggle svg, .menu-close svg { width: 22px; height: 22px; }
+    .menu-toggle .menu-icon { display: block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+    .menu-toggle[aria-expanded="true"] .menu-icon { transform: rotate(180deg); }
+
+    .menu-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(3, 4, 10, .68);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 280ms ease, visibility 280ms ease;
+    }
+    .menu-scrim.is-open { opacity: 1; visibility: visible; }
+
+    .side-menu {
+      position: fixed;
+      z-index: 41;
+      top: 0;
+      right: 0;
+      width: 78vw;
+      height: 100dvh;
+      border-left: 1px solid rgba(255,255,255,.14);
+      background: rgba(20, 22, 35, .32);
+      -webkit-backdrop-filter: blur(11px) saturate(160%) brightness(.72);
+      backdrop-filter: blur(11px) saturate(160%) brightness(.72);
+      box-shadow: -24px 0 68px rgba(0,0,0,.42);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(105%);
+      transition: transform 380ms cubic-bezier(.2,.75,.2,1), opacity 260ms ease, visibility 380ms;
+      pointer-events: none;
+      padding: 22px;
+      overflow-y: auto;
+    }
+    @media (min-width: 769px) { .side-menu { width: 33.333vw; } }
+    .side-menu.is-open { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
+
+    .menu-head { display: flex; align-items: center; gap: 12px; }
+    .menu-head .menu-close { flex: none; margin-left: 0; }
+    .menu-account {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px 8px 8px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      color: var(--text);
+      background: rgba(255,255,255,.08);
+      text-decoration: none;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+    .menu-account:hover { border-color: rgba(151,166,255,.6); background: rgba(128,112,255,.16); transform: translateX(2px); }
+    .menu-av {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg,#8f9bff,#a46bff);
+      border: 1px solid rgba(255,255,255,.18);
+      transition: scale 360ms cubic-bezier(.3,1.5,.5,1), box-shadow 300ms ease;
+    }
+    .menu-account:hover .menu-av { scale: 1.08; box-shadow: 0 0 0 3px rgba(151,166,255,.4); }
+    .menu-av svg { width: 22px; height: 22px; }
+    .menu-acc-text { min-width: 0; display: grid; gap: 2px; }
+    .menu-acc-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .menu-acc-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+    .menu-acc-sub:empty { display: none; }
+
+    .menu-links { display: grid; gap: 2px; margin-top: 30px; }
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 12px 6px;
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+    .menu-link svg { width: 24px; height: 24px; flex: 0 0 auto; transition: transform 280ms cubic-bezier(.3,1.5,.5,1); }
+    .menu-link:hover, .menu-link[aria-current="page"] { color: #a8b4ff; }
+    .menu-link:hover { transform: translateX(4px); }
+    .menu-link:hover svg { transform: scale(1.14) rotate(-4deg); }
+
+    main {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(40px, 7vh, 78px) 22px clamp(26px, 4vh, 42px);
+      text-align: center;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, 96vw);
+      height: 420px;
+      background: radial-gradient(ellipse at 50% 34%, rgba(86, 114, 255, .2), rgba(147, 91, 255, .09) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero {
+      width: min(100%, 780px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(151,166,255,.32);
+      background: rgba(91,111,255,.12);
+      color: #cbd5ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ef2a8;
+      box-shadow: 0 0 10px rgba(110,242,168,.8);
+    }
+
+    .hero-logo {
+      display: block;
+      width: clamp(164px, 30vw, 260px);
+      height: auto;
+      object-fit: contain;
+      margin-bottom: clamp(22px, 3.6vw, 32px);
+      filter: drop-shadow(0 12px 32px rgba(79,140,255,.22));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 58px);
+      line-height: 1.16;
+      letter-spacing: -0.05em;
+      font-weight: 700;
+    }
+
+    .tagline {
+      margin: 18px 0 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: clamp(15px, 2.3vw, 18.5px);
+      line-height: 1.72;
+      font-weight: 400;
+    }
+    .tagline span { display: block; }
+    .tagline span + span { margin-top: 6px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn-primary, .btn-secondary {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 200ms cubic-bezier(.2,.7,.2,1), border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+    }
+    .btn-primary {
+      border: 1px solid rgba(164,180,255,.55);
+      background: linear-gradient(135deg, #5a72ff, #8e5bff);
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(96,110,255,.36), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(102,120,255,.5); }
+    .btn-secondary {
+      border: 1px solid rgba(133,151,255,.32);
+      background: rgba(91,111,255,.12);
+      color: var(--text);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(151,166,255,.68); background: rgba(91,111,255,.24); }
+    .btn-primary svg, .btn-secondary svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary:active, .btn-secondary:active { transform: translateY(0) scale(.97); }
+
+    .highlights-section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 16px 0 68px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hl-card {
+      padding: 20px 18px;
+      border: 1px solid rgba(133,151,255,.22);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(91,111,255,.11), rgba(142,78,255,.06));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 36px rgba(0,0,0,.2);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      text-align: left;
+      transition: transform 280ms cubic-bezier(.2,.7,.2,1), border-color 220ms ease, box-shadow 280ms ease;
+    }
+    .hl-card:hover { transform: translateY(-4px); border-color: rgba(151,166,255,.58); box-shadow: 0 20px 44px rgba(44,56,130,.28); }
+    .hl-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(96,120,255,.24), rgba(147,91,255,.2));
+      border: 1px solid rgba(151,166,255,.32);
+      color: #b7c4ff;
+    }
+    .hl-icon svg { width: 20px; height: 20px; }
+    .hl-card h3 { margin: 0 0 7px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+    .hl-card p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--muted); }
+
+    .about-section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 10px 0 84px;
+      text-align: center;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(27px, 4.4vw, 42px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -.045em;
+    }
+
+    .about-intro {
+      max-width: 760px;
+      margin: 16px auto 38px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.78;
+    }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      text-align: left;
+    }
+
+    .os-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 20px;
+      background: rgba(22, 24, 35, .48);
+      -webkit-backdrop-filter: blur(10.5px) saturate(135%);
+      backdrop-filter: blur(10.5px) saturate(135%);
+      box-shadow: 0 16px 47px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035);
+      transition: transform 320ms cubic-bezier(.2,.7,.2,1), border-color 260ms ease, box-shadow 320ms ease;
+    }
+    .os-card:hover { transform: translateY(-5px); border-color: rgba(151,166,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(44,56,130,.3); }
+    .os-card h3 { margin: 19px 18px 8px; font-size: 20px; font-weight: 700; letter-spacing: -.035em; }
+    .os-card p { min-height: 52px; margin: 0 18px 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .desktop-shot { position: relative; height: 190px; overflow: hidden; isolation: isolate; background: #121520; }
+    .mock-desktop { position: absolute; inset: 0; overflow: hidden; background: #141a2b; transition: transform 500ms cubic-bezier(.2,.7,.2,1), filter 500ms ease; }
+    .os-card:hover .mock-desktop { transform: scale(1.045); filter: saturate(1.12); }
+    .mock-desktop::before, .mock-desktop::after { content: ""; position: absolute; pointer-events: none; }
+
+    .windows-screen { background: radial-gradient(ellipse at 70% 45%, #6ad5ff 0, #1876d5 24%, transparent 48%), radial-gradient(ellipse at 42% 60%, #1642b9 0, #07132d 62%); }
+    .windows-screen::before { width: 44%; height: 58%; left: 28%; top: 15%; border-radius: 48% 12% 48% 12%; transform: rotate(-18deg); background: linear-gradient(135deg, rgba(98,225,255,.9), rgba(23,94,230,.12)); filter: blur(0.85px); box-shadow: 0 0 38px rgba(48,169,255,.45); }
+    .windows-screen::after { left: 0; right: 0; bottom: 0; height: 22px; background: rgba(15,20,32,.88); border-top: 1px solid rgba(255,255,255,.16); }
+
+    .linux-screen { background: radial-gradient(ellipse at 50% 85%, #ff9a68 0, #d74b8c 26%, transparent 57%), linear-gradient(145deg, #27115b, #6025a6 52%, #12152c); }
+    .linux-screen::before { left: -8%; right: -8%; bottom: -38%; height: 92%; border-radius: 50% 50% 0 0; background: linear-gradient(120deg, #ef6c8e, #7d4be5 48%, #1e6bb8); transform: rotate(-8deg); box-shadow: 0 -18px 34px rgba(255,125,184,.18); }
+    .linux-screen::after { left: 0; right: 0; top: 0; height: 17px; background: rgba(20,15,32,.78); border-bottom: 1px solid rgba(255,255,255,.12); }
+
+    .mac-screen { background: radial-gradient(ellipse at 70% 20%, #ffcc9d 0, transparent 38%), linear-gradient(145deg, #5f83d7, #d18fb9 53%, #f0c4a2); }
+    .mac-screen::before { width: 75%; height: 125%; left: 14%; top: 13%; border-radius: 50%; transform: rotate(-25deg); background: linear-gradient(135deg, rgba(255,243,218,.9), rgba(220,121,176,.72) 43%, rgba(74,102,202,.84)); box-shadow: 0 0 38px rgba(255,255,255,.16); }
+
+    .desktop-topbar { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 17px; display: flex; align-items: center; padding: 0 8px; gap: 5px; color: rgba(255,255,255,.9); font: 600 7px/1 system-ui, sans-serif; background: rgba(12,14,24,.35); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .linux-screen .desktop-topbar, .linux-screen .desktop-topbar span { font-family: "Ubuntu", "Noto Sans", sans-serif; font-weight: 500; letter-spacing: .01em; }
+    .mac-screen .desktop-topbar, .mac-screen .desktop-topbar span { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 500; }
+    .mac-screen .desktop-topbar .apple-logo { display: block; width: 6px; height: 7px; margin-right: 3px; fill: currentColor; flex: 0 0 auto; }
+    .desktop-window { position: absolute; z-index: 1; left: 9%; top: 28%; width: 34%; height: 42%; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: rgba(240,246,255,.22); box-shadow: 0 8px 21px rgba(0,0,0,.2); }
+    .desktop-window::before { content: ""; display: block; height: 10px; border-bottom: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.12); }
+    .desktop-window::after { content: ""; display: block; width: 62%; height: 4px; margin: 9px 8px; border-radius: 4px; background: rgba(255,255,255,.48); box-shadow: 0 9px 0 rgba(255,255,255,.23), 0 18px 0 rgba(255,255,255,.16); }
+    .desktop-dock { position: absolute; z-index: 3; bottom: 4px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px 7px; border: 1px solid rgba(255,255,255,.24); border-radius: 8px; background: rgba(245,245,255,.22); }
+    .desktop-dock span { display: block; width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(151,190,255,.65)); box-shadow: 0 1px 3.4px rgba(0,0,0,.15); }
+
+    .status-section {
+      width: min(860px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 72px;
+      text-align: center;
+    }
+    .status-card {
+      margin-top: 26px;
+      padding: clamp(22px, 3.6vw, 34px) clamp(20px, 4vw, 38px);
+      border: 1px solid rgba(133,151,255,.28);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(91,111,255,.14), rgba(142,78,255,.08));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 16px 47px rgba(0,0,0,.22);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      backdrop-filter: blur(14px) saturate(135%);
+      transition: transform 320ms cubic-bezier(.2,.7,.2,1), border-color 260ms ease, box-shadow 320ms ease;
+    }
+    .status-card:hover { transform: translateY(-4px); border-color: rgba(151,166,255,.6); box-shadow: 0 24px 60px rgba(44,56,130,.3); }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: rgba(94,230,160,.14);
+      border: 1px solid rgba(94,230,160,.34);
+      color: #7ef2b6;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-text { margin: 0; color: var(--muted); font-size: clamp(14.5px, 2vw, 17px); line-height: 1.8; }
+
+    .social-section {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 72px;
+      text-align: center;
+      scroll-margin-top: 84px;
+    }
+    .social-intro { margin: 14px auto 28px; color: var(--muted); font-size: clamp(14px, 2vw, 17px); line-height: 1.7; }
+    .social-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .social-button {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid rgba(133,151,255,.32);
+      border-radius: 13px;
+      color: #f7f7ff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(91,111,255,.17), rgba(142,78,255,.11));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(44,56,130,.12);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      backdrop-filter: blur(14px) saturate(135%);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .social-button:hover { transform: translateY(-3px); border-color: rgba(151,166,255,.68); background: linear-gradient(135deg, rgba(91,111,255,.34), rgba(142,78,255,.27)); }
+    .social-button:active { transform: translateY(-1px) scale(.97); }
+    .social-button svg { width: 19px; height: 19px; flex: 0 0 auto; }
+
+    .help-section {
+      width: min(860px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 84px;
+      text-align: center;
+    }
+    .help-card {
+      padding: clamp(26px, 4vw, 40px) clamp(20px, 4vw, 42px);
+      border: 1px solid rgba(133,151,255,.3);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(91,111,255,.16), rgba(142,78,255,.1));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 50px rgba(0,0,0,.24);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .help-sub { margin: 12px auto 0; color: var(--text); font-weight: 700; font-size: clamp(17px, 2.8vw, 22px); }
+    .help-text { max-width: 640px; margin: 12px auto 24px; color: var(--muted); font-size: clamp(14px, 2vw, 16.5px); line-height: 1.75; }
+
+    .reveal { opacity: 0; transform: translateY(22px); }
+    .reveal.is-visible { animation: rise-in 700ms cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --background: #f4f5fb;
+      --panel: rgba(255,255,255,.76);
+      --border: rgba(20,24,60,.12);
+      --text: #14162a;
+      --muted: #555a73;
+      --option-bg: #ffffff;
+    }
+    :root[data-theme="light"] #particles { opacity: .45; }
+    :root[data-theme="light"] .topbar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    :root[data-theme="light"] .menu-toggle, :root[data-theme="light"] .menu-close { border-color: rgba(20,24,60,.16); background: rgba(20,24,60,.06); }
+    :root[data-theme="light"] .menu-scrim { background: rgba(20,24,60,.38); }
+    :root[data-theme="light"] .side-menu { border-left-color: rgba(20,24,60,.14); background: rgba(250,251,255,.86); box-shadow: -24px 0 68px rgba(20,24,60,.2); }
+    :root[data-theme="light"] .menu-link:hover, :root[data-theme="light"] .menu-link[aria-current="page"] { color: #4a5bd8; }
+    :root[data-theme="light"] .menu-account { border-color: rgba(20,24,60,.16); background: rgba(20,24,60,.06); }
+    :root[data-theme="light"] .hero-pill { color: #3c52d6; background: rgba(79,111,255,.1); border-color: rgba(79,111,255,.26); }
+    :root[data-theme="light"] .btn-secondary { background: rgba(79,111,255,.09); border-color: rgba(79,111,255,.32); color: var(--text); }
+    :root[data-theme="light"] .hl-card { border-color: rgba(79,111,255,.22); background: rgba(255,255,255,.8); box-shadow: 0 12px 32px rgba(20,24,60,.08); }
+    :root[data-theme="light"] .hl-icon { color: #4a5bd8; background: rgba(79,111,255,.12); border-color: rgba(79,111,255,.24); }
+    :root[data-theme="light"] .os-card { border-color: rgba(20,24,60,.12); background: rgba(255,255,255,.78); box-shadow: 0 16px 44px rgba(20,24,60,.09); }
+    :root[data-theme="light"] .status-card, :root[data-theme="light"] .help-card { border-color: rgba(91,111,255,.28); background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(236,240,255,.78)); box-shadow: 0 16px 44px rgba(20,24,60,.1); }
+    :root[data-theme="light"] .status-badge { color: #11834c; background: rgba(18,166,94,.12); border-color: rgba(18,166,94,.28); }
+    :root[data-theme="light"] .social-button { color: var(--text); border-color: rgba(91,111,255,.38); background: linear-gradient(135deg, rgba(91,111,255,.12), rgba(142,78,255,.08)); box-shadow: 0 8px 22px rgba(44,56,130,.08); }
+    :root[data-theme="light"] .social-button:hover { border-color: rgba(91,111,255,.75); background: linear-gradient(135deg, rgba(91,111,255,.24), rgba(142,78,255,.18)); }
+
+    .menu-toggle:focus-visible, .menu-close:focus-visible, .menu-link:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, .social-button:focus-visible { outline: 2px solid rgba(151,166,255,.85); outline-offset: 2px; }
+
+    @media (max-width: 920px) {
+      .highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 481px) and (max-width: 820px) {
+      .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .os-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      body { padding-top: 54px; }
+      .topbar { min-height: 54px; padding: 8px 14px; }
+      .brand img { width: 31px; height: 31px; }
+      .brand-name { font-size: 16px; }
+      main { padding: 30px 18px 18px; }
+      .hero-logo { margin-bottom: 20px; }
+      .hero-actions { width: 100%; flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; }
+      .highlights-section, .about-section, .social-section, .status-section, .help-section { width: min(100% - 32px, 560px); }
+      .highlights-grid, .os-grid { grid-template-columns: 1fr; gap: 14px; }
+      .social-actions { flex-direction: column; align-items: stretch; }
+      .social-button { width: 100%; }
+      .os-card p { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; animation: none !important; }
+      .hl-card:hover, .os-card:hover, .status-card:hover { transform: none; }
+    }
+  </style>
+  <script>
+  (function(){
+    if(window.__nxChrome)return;window.__nxChrome=1;
+    var UI={
+      en:{home:'NixelOS home',logo:'NixelOS logo',open:'Open menu',close:'Close menu',nav:'Site navigation'},
+      ru:{home:'NixelOS — на главную',logo:'Логотип NixelOS',open:'Открыть меню',close:'Закрыть меню',nav:'Навигация по сайту'},
+      uk:{home:'NixelOS — на головну',logo:'Логотип NixelOS',open:'Відкрити меню',close:'Закрити меню',nav:'Навігація сайтом'}
+    };
+    function getLang(){var l=document.documentElement.lang;if(!UI[l]){try{l=localStorage.getItem('nixelos-lang')}catch(e){}}return UI[l]?l:'en'}
+    function set(el,a,v){if(el&&el.getAttribute(a)!==v)el.setAttribute(a,v)}
+    function chrome(){
+      var l=getLang(),u=UI[l];
+      set(document.querySelector('.brand'),'aria-label',u.home);
+      document.querySelectorAll('.brand img,.hero-logo').forEach(function(i){set(i,'alt',u.logo)});
+      var tg=document.getElementById('menu-toggle');
+      if(tg)set(tg,'aria-label',tg.getAttribute('aria-expanded')==='true'?u.close:u.open);
+      set(document.getElementById('menu-close'),'aria-label',u.close);
+      set(document.querySelector('.menu-links'),'aria-label',u.nav);
+    }
+    window.addEventListener('nixelos-langchange',chrome);
+    document.addEventListener('DOMContentLoaded',function(){
+      chrome();
+      var tg=document.getElementById('menu-toggle');
+      if(tg)new MutationObserver(chrome).observe(tg,{attributes:true,attributeFilter:['aria-expanded']});
+    });
+  })();
+  </script>
+  <script src="JS/nx-site.js?v=6"></script>
+  <link rel="preconnect" href="https://pmxbgdggupaznjnclpad.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="brand" aria-label="NixelOS">
+      <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559522545.png" alt="NixelOS logo" data-i18n-alt="logoAlt">
+      <span class="brand-name">NixelOS</span>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </header>
+  <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+  <aside class="side-menu" id="site-menu" aria-hidden="true" inert="">
+    <div class="menu-head">
+      <a class="menu-account" id="account-link" href="Auth/login.html"><span class="menu-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20c.8-3.6 3.7-5.4 7-5.4s6.2 1.8 7 5.4"></path></svg></span><span class="menu-acc-text"><span class="menu-acc-name" data-i18n="navAccount">Log in / Sign up</span><span class="menu-acc-sub"></span></span></a>
+      <button class="menu-close" id="menu-close" type="button" aria-label="Close menu" data-i18n-aria="closeMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <nav class="menu-links" aria-label="Site navigation">
+      <a class="menu-link" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9.5h13V10"></path><path d="M10 19.5v-5h4v5"></path></svg><span data-i18n="navHome">Home</span></a>
+      <a class="menu-link" href="downloads.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 11 4.5 4.5 4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span data-i18n="navDownloads">Downloads</span></a>
+      <a class="menu-link" href="news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 12.5h8M8 16h5"></path></svg><span data-i18n="navNews">News</span></a>
+      <a class="menu-link" href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"></path><path d="M12 17h.01"></path></svg><span data-i18n="navFaq">FAQ</span></a>
+      <a class="menu-link" href="comunicate/Users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5c.7-3.1 3-4.7 5.5-4.7s4.8 1.6 5.5 4.7"></path><circle cx="17" cy="9.5" r="2.5"></circle><path d="M15.5 19.5c.5-2.3 2.1-3.6 4.2-3.6.7 0 1.3.15 1.8.45"></path></svg><span data-i18n="navUsers">Users</span></a>
+      <a class="menu-link" href="comunicate/chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg><span data-i18n="navChat">OS Chat</span></a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pill reveal"><span class="hero-pill-dot" aria-hidden="true"></span><span data-i18n="heroBadge">v0.3 Beta • Infinite Galaxy • x86-64</span></div>
+      <img decoding="async" class="hero-logo reveal" fetchpriority="high" src="https://raw.githubusercontent.com/nixltch/NixelOS/main/NixelOS%20Site/picture-material/1791559441706.png" alt="NixelOS logo" data-i18n-alt="logoAlt">
+      <h1 class="reveal" id="hero-title" data-i18n="heroTitle">Say Hi to NixelOS.</h1>
+      <p class="tagline reveal"><span data-i18n="tagline1">The best OS with the best features of the future!</span><span data-i18n="tagline2">Get the full performance from your PC and forget about problems!</span></p>
+      <div class="hero-actions reveal">
+        <a class="btn-primary" href="downloads.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 11 4.5 4.5 4.5-4.5"></path><path d="M5 19.5h14"></path></svg>
+          <span data-i18n="heroDownload">Download NixelOS</span>
+        </a>
+        <a class="btn-secondary" href="news.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 12.5h8M8 16h5"></path></svg>
+          <span data-i18n="heroNews">Latest News</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <section class="highlights-section" aria-label="Key features">
+    <div class="highlights-grid">
+      <article class="hl-card reveal">
+        <div class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx=".8"></rect><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"></path></svg></div>
+        <h3 data-i18n="hl1T">64-bit Kernel</h3>
+        <p data-i18n="hl1D">Custom x86-64 kernel with kernel shell, networking, and NXBoot for BIOS &amp; UEFI.</p>
+      </article>
+      <article class="hl-card reveal">
+        <div class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"></rect><path d="M8 21h8M12 18v3"></path></svg></div>
+        <h3 data-i18n="hl2T">Modern Desktop</h3>
+        <p data-i18n="hl2D">Smooth UI with deep personalization, dock, top panel, fast settings, and built-in apps.</p>
+      </article>
+      <article class="hl-card reveal">
+        <div class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg></div>
+        <h3 data-i18n="hl3T">OTA Updates</h3>
+        <p data-i18n="hl3D">Update NixelOS over the air and install easily with NIxtall.</p>
+      </article>
+      <article class="hl-card reveal">
+        <div class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"></path></svg></div>
+        <h3 data-i18n="hl4T">Lightweight &amp; Fast</h3>
+        <p data-i18n="hl4D">Engineered for high responsiveness without heavy bloatware.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="about-title">
+    <h2 class="section-title reveal" id="about-title" data-i18n="aboutTitle">About NixelOS</h2>
+    <p class="about-intro reveal" data-i18n="aboutIntro">NixelOS is an operating system that combines the best from all your favorite OSes!</p>
+    <div class="os-grid">
+      <article class="os-card reveal">
+        <div class="desktop-shot" aria-label="Stylized Windows desktop mockup" data-i18n-aria="windowsShot">
+          <div class="mock-desktop windows-screen"><div class="desktop-window"></div></div>
+        </div>
+        <h3>Windows</h3>
+        <p data-i18n="windowsDesc">Easy to use, simple style!</p>
+      </article>
+      <article class="os-card reveal">
+        <div class="desktop-shot" aria-label="Stylized Linux GNOME desktop mockup" data-i18n-aria="linuxShot">
+          <div class="mock-desktop linux-screen"><div class="desktop-topbar"><span>Activities</span><span style="margin-left:auto">Oct 10　 ◇　 ▰</span></div><div class="desktop-window"></div><div class="desktop-dock"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        </div>
+        <h3>Linux</h3>
+        <p data-i18n="linuxDesc">Top panels, big customization</p>
+      </article>
+      <article class="os-card reveal">
+        <div class="desktop-shot" aria-label="Stylized macOS desktop mockup" data-i18n-aria="macShot">
+          <div class="mock-desktop mac-screen"><div class="desktop-topbar"><svg class="apple-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span>Finder　 File　 Edit　 View</span><span style="margin-left:auto">◉　Wi-Fi　 ▰</span></div><div class="desktop-window"></div><div class="desktop-dock"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        </div>
+        <h3>MacOS</h3>
+        <p data-i18n="macDesc">Optimized, easy to use, perfect style!</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="status-section" aria-labelledby="status-title">
+    <h2 class="section-title reveal" id="status-title" data-i18n="statusTitle">Today's state of NixelOS</h2>
+    <div class="status-card reveal">
+      <div class="status-badge"><span class="hero-pill-dot" aria-hidden="true"></span><span data-i18n="statusBadge">Active Beta</span></div>
+      <p class="status-text" data-i18n="statusText">NixelOS is in active beta development with its own 64-bit kernel, NXBoot bootloader, desktop environment, networking, OTA updates, and built-in apps. You can already download the latest build and follow updates in News.</p>
+    </div>
+  </section>
+
+  <section class="social-section" id="socials" aria-labelledby="social-title">
+    <h2 class="section-title reveal" id="social-title" data-i18n="socialTitle">Our Socials!</h2>
+    <p class="social-intro reveal" data-i18n="socialIntro">Currently you can contact us there:</p>
+    <div class="social-actions reveal">
+      <a class="social-button" href="https://t.me/NixelOS/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 4.4 18.5 20c-.24 1.1-.88 1.37-1.78.85l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-5 9.1-8.22c.4-.35-.09-.55-.62-.2L6.03 13.6l-4.8-1.5c-1.04-.32-1.06-1.04.22-1.55L20.2 3.3c.86-.32 1.61.21 1.5 1.1Z"></path></svg>
+        <span data-i18n="telegram">We're on Telegram</span>
+      </a>
+      <a class="social-button" href="https://github.com/nixltch/NixelOS/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.07 3.04 1.58.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.14a10.64 10.64 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"></path></svg>
+        <span data-i18n="github">GitHub Repository</span>
+      </a>
+      <a class="social-button" href="https://discord.gg/z4GmQVshHw" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.8a13.7 13.7 0 0 0-.62 1.28 18.3 18.3 0 0 0-5.56 0A13.6 13.6 0 0 0 8.6 2.8a19.7 19.7 0 0 0-4.92 1.57C.56 9.07-.29 13.65.13 18.17a19.9 19.9 0 0 0 6.02 3.05c.49-.67.92-1.38 1.29-2.12a12.9 12.9 0 0 1-2.03-.98c.17-.12.34-.25.5-.38a14.1 14.1 0 0 0 12.18 0c.16.13.33.26.5.38-.65.38-1.33.71-2.03.98.37.74.8 1.45 1.29 2.12a19.8 19.8 0 0 0 6.02-3.05c.5-5.24-.85-9.78-3.55-13.8ZM8.02 15.39c-1.18 0-2.16-1.08-2.16-2.41 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.41-2.16 2.41Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.41 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.41-2.16 2.41Z"></path></svg>
+        <span data-i18n="discord">Our Discord Server</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="help-section" aria-labelledby="help-title">
+    <div class="help-card reveal">
+      <h2 class="section-title" id="help-title" data-i18n="blk1T">We need YOUR help!</h2>
+      <h3 class="help-sub" data-i18n="blk1S">Can you become a developer?</h3>
+      <p class="help-text" data-i18n="blk1X">Hey! If you can, become a developer — or just join as an active community member! Details are in our Telegram.</p>
+      <a class="btn-primary" href="https://t.me/NixelOS/" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="joinTg">Join Telegram</span>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    function fmtMd(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.+?)\*\*/gs,'<b>$1</b>').replace(/__(.+?)__/gs,'<u>$1</u>').replace(/~~(.+?)~~/gs,'<s>$1</s>').replace(/\*(.+?)\*/gs,'<i>$1</i>').replace(/\{c:(#[0-9a-fA-F]{3,8})\|(.+?)\}/gs,'<span style="color:$1">$2</span>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g,'<br>')}
+
+    const translations = {
+      en: {
+        heroBadge: "v0.3 Beta • Infinite Galaxy • x86-64",
+        heroTitle: "Say Hi to NixelOS.",
+        tagline1: "The best OS with the best features of the future!",
+        tagline2: "Get the full performance from your PC and forget about problems!",
+        heroDownload: "Download NixelOS",
+        heroNews: "Latest News",
+        hl1T: "64-bit Kernel",
+        hl1D: "Custom x86-64 kernel with kernel shell, networking, and NXBoot for BIOS & UEFI.",
+        hl2T: "Modern Desktop",
+        hl2D: "Smooth UI with deep personalization, dock, top panel, fast settings, and built-in apps.",
+        hl3T: "OTA Updates",
+        hl3D: "Update NixelOS over the air and install easily with NIxtall.",
+        hl4T: "Lightweight & Fast",
+        hl4D: "Engineered for high responsiveness without heavy bloatware.",
+        aboutTitle: "About NixelOS",
+        aboutIntro: "NixelOS is an operating system that combines the best from all your favorite OSes!",
+        windowsDesc: "Easy to use, simple style!",
+        linuxDesc: "Top panels, big customization",
+        macDesc: "Optimized, easy to use, perfect style!",
+        socialTitle: "Our Socials!",
+        socialIntro: "Currently you can contact us there:",
+        telegram: "We're on Telegram",
+        github: "GitHub Repository",
+        discord: "Our Discord Server",
+        navHome: "Home", navDownloads: "Downloads", navNews: "News", navFaq: "FAQ", navUsers: "Users", navChat: "OS Chat", navAccount: "Log in / Sign up",
+        statusTitle: "Today's state of NixelOS",
+        statusBadge: "Active Beta",
+        statusText: "NixelOS is in active beta development with its own 64-bit kernel, NXBoot bootloader, desktop environment, networking, OTA updates, and built-in apps. You can already download the latest build and follow updates in News.",
+        openMenu: "Open menu", closeMenu: "Close menu", logoAlt: "NixelOS logo",
+        windowsShot: "Stylized Windows desktop mockup", linuxShot: "Stylized Linux GNOME desktop mockup", macShot: "Stylized macOS desktop mockup",
+        blk1T: "We need YOUR help!", blk1S: "Can you become a developer?", blk1X: "Hey! If you can, become a developer — or just join as an active community member! Details are in our Telegram.",
+        joinTg: "Join Telegram"
+      },
+      ru: {
+        heroBadge: "v0.3 Beta • Infinite Galaxy • x86-64",
+        heroTitle: "Скажи привет NixelOS.",
+        tagline1: "Лучшая ОС с лучшими функциями будущего!",
+        tagline2: "Получите полную отдачу от вашего ПК и забудьте о проблемах!",
+        heroDownload: "Скачать NixelOS",
+        heroNews: "Последние новости",
+        hl1T: "64-битное ядро",
+        hl1D: "Собственное x86-64 ядро с kernel shell, сетью и загрузчиком NXBoot для BIOS и UEFI.",
+        hl2T: "Современный интерфейс",
+        hl2D: "Плавный рабочий стол с гибкой настройкой, доком, верхней панелью и встроенными приложениями.",
+        hl3T: "OTA-обновления",
+        hl3D: "Обновляйте NixelOS по воздуху и удобно устанавливайте систему через NIxtall.",
+        hl4T: "Лёгкая и быстрая",
+        hl4D: "Создана для высокой отзывчивости без лишнего груза.",
+        aboutTitle: "О NixelOS",
+        aboutIntro: "NixelOS — это операционная система. Эта ОС объединяет всё лучшее из всех ваших любимых ОС!",
+        windowsDesc: "Просто в использовании, простой стиль!",
+        linuxDesc: "Верхние панели, широкие возможности настройки",
+        macDesc: "Оптимизирована, проста в использовании, идеальный стиль!",
+        socialTitle: "Наши соцсети!",
+        socialIntro: "Сейчас вы можете связаться с нами здесь:",
+        telegram: "Мы в Telegram",
+        github: "Репозиторий GitHub",
+        discord: "Наш сервер Discord",
+        navHome: "Главная", navDownloads: "Загрузки", navNews: "Новости", navFaq: "FAQ", navUsers: "Пользователи", navChat: "Чат ОС", navAccount: "Войти / Регистрация",
+        statusTitle: "Сегодняшнее состояние NixelOS",
+        statusBadge: "Активная бета",
+        statusText: "Сейчас NixelOS находится в активной бета-разработке и уже имеет собственное 64-битное ядро, загрузчик NXBoot, рабочий стол, сеть, OTA-обновления и встроенные приложения. Вы можете скачать свежую сборку или следить за обновлениями в разделе «Новости».",
+        openMenu: "Открыть меню", closeMenu: "Закрыть меню", logoAlt: "Логотип NixelOS",
+        windowsShot: "Стилизованный макет рабочего стола Windows", linuxShot: "Стилизованный макет рабочего стола Linux GNOME", macShot: "Стилизованный макет рабочего стола macOS",
+        blk1T: "Нам нужна ВАША помощь!", blk1S: "Можете ли вы стать разработчиком?", blk1X: "Привет! Если хочешь и умеешь, можешь стать разработчиком — или просто активным участником сообщества NixelOS! Подробности можно узнать в нашем Telegram.",
+        joinTg: "Перейти в Telegram"
+      },
+      uk: {
+        heroBadge: "v0.3 Beta • Infinite Galaxy • x86-64",
+        heroTitle: "Скажи привіт NixelOS.",
+        tagline1: "Найкраща ОС з найкращими функціями майбутнього!",
+        tagline2: "Отримайте повну віддачу від вашого ПК та забудьте про проблеми!",
+        heroDownload: "Завантажити NixelOS",
+        heroNews: "Останні новини",
+        hl1T: "64-бітне ядро",
+        hl1D: "Власне x86-64 ядро з kernel shell, мережею та завантажувачем NXBoot для BIOS і UEFI.",
+        hl2T: "Сучасний інтерфейс",
+        hl2D: "Плавний робочий стіл із гнучкою кастомізацією, доком, верхньою панеллю та власними додатками.",
+        hl3T: "OTA-оновлення",
+        hl3D: "Оновлюйте NixelOS повітрям та зручно встановлюйте систему через NIxtall.",
+        hl4T: "Легка та швидка",
+        hl4D: "Створена для максимальної швидкодії без зайвого навантаження.",
+        aboutTitle: "Про NixelOS",
+        aboutIntro: "NixelOS — це операційна система. Ця ОС поєднує все найкраще з усіх ваших улюблених ОС!",
+        windowsDesc: "Проста у використанні, простий стиль!",
+        linuxDesc: "Верхні панелі, широкі можливості кастомізації",
+        macDesc: "Оптимізована, проста у використанні, ідеальний стиль!",
+        socialTitle: "Наші соцмережі!",
+        socialIntro: "Наразі ви можете зв'язатися з нами тут:",
+        telegram: "Ми в Telegram",
+        github: "Репозиторій GitHub",
+        discord: "Наш сервер Discord",
+        navHome: "Головна", navDownloads: "Завантаження", navNews: "Новини", navFaq: "FAQ", navUsers: "Користувачі", navChat: "Чат ОС", navAccount: "Увійти / Реєстрація",
+        statusTitle: "Сьогоднішній стан NixelOS",
+        statusBadge: "Активна бета",
+        statusText: "Зараз NixelOS перебуває в активній бета-розробці та вже має власне 64-бітне ядро, завантажувач NXBoot, робочий стіл, підтримку мережі, OTA-оновлення та вбудовані додатки. Свіжу збірку вже можна завантажити або стежити за оновленнями в розділі «Новини».",
+        openMenu: "Відкрити меню", closeMenu: "Закрити меню", logoAlt: "Логотип NixelOS",
+        windowsShot: "Стилізований макет робочого столу Windows", linuxShot: "Стилізований макет робочого столу Linux GNOME", macShot: "Стилізований макет робочого столу macOS",
+        blk1T: "Нам потрібна ВАША допомога!", blk1S: "Чи можете ви стати розробником?", blk1X: "Привіт! Якщо хочеш і вмієш, можеш стати розробником — або просто активним учасником спільноти NixelOS! Деталі можна дізнатися у нашому Telegram.",
+        joinTg: "Перейти в Telegram"
+      }
+    };
+
+    let currentLang = 'en';
+    function t(key) {
+      return (translations[currentLang] && translations[currentLang][key]) || translations.en[key];
+    }
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const siteMenu = document.getElementById('site-menu');
+    const menuScrim = document.getElementById('menu-scrim');
+    const menuClose = document.getElementById('menu-close');
+
+    function setMenuOpen(open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? t('closeMenu') : t('openMenu'));
+      siteMenu.classList.toggle('is-open', open);
+      menuScrim.classList.toggle('is-open', open);
+      siteMenu.setAttribute('aria-hidden', String(!open));
+      siteMenu.toggleAttribute('inert', !open);
+      menuScrim.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) menuClose.focus();
+      else menuToggle.focus();
+    }
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    menuClose.addEventListener('click', () => setMenuOpen(false));
+    menuScrim.addEventListener('click', () => setMenuOpen(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
+    });
+
+    window.__nxApplyPageLang = applyLang;
+    function applyLang(lang) {
+      if (!translations[lang]) lang = 'en';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = fmtMd(t(el.dataset.i18n)); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', t(el.dataset.i18nAlt)); });
+      menuToggle.setAttribute('aria-label', menuToggle.getAttribute('aria-expanded') === 'true' ? t('closeMenu') : t('openMenu'));
+      window.dispatchEvent(new CustomEvent('nixelos-langchange', { detail: { lang } }));
+    }
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('nixelos-lang') || 'en'; } catch (e) {}
+    applyLang(savedLang);
+  </script>
+  <script type="module">
+    try {
+      const m = await import("./JS/supabase.js?v=9");
+      if (m && m.initMenuAccount) m.initMenuAccount("./");
+    } catch (e) {}
+  </script>
+</body>
+</html>
