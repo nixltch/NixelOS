@@ -104,6 +104,9 @@ h2{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
 .btn.ghost{background:var(--field);border-color:var(--border)}
 .btn.danger:hover{border-color:rgba(255,120,120,.7);background:linear-gradient(135deg,rgba(255,90,90,.25),rgba(255,90,140,.18))}
+.btn.danger-solid{background:linear-gradient(135deg,#e53955,#b71c3a);border-color:rgba(255,110,130,.55);color:#fff}
+.btn.danger-solid:hover{background:linear-gradient(135deg,#f04863,#c92444);border-color:rgba(255,140,155,.8);color:#fff}
+:root[data-theme="light"] .btn.danger-solid,:root[data-theme="light"] .btn.danger-solid:hover{color:#fff}
 .btn.sm{min-height:36px;padding:0 13px;font-size:12px}
 .msg{margin:14px 0 0;padding:0 12px;max-height:0;overflow:hidden;border-radius:10px;font-size:13px;line-height:1.6;opacity:0;transition:max-height 300ms ease,opacity 300ms ease,padding 300ms ease}
 .msg.on{max-height:90px;padding:10px 12px;opacity:1}
@@ -405,7 +408,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',chrome);
 })();
 </script>
-<script src="../JS/nx-site.js?v=6"></script>
+<script src="../JS/nx-site.js?v=7"></script>
 <link rel="preconnect" href="https://pmxbgdggupaznjnclpad.supabase.co" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 </head>
@@ -528,7 +531,7 @@ window.addEventListener('load',chrome);
     </form>
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <span style="font-size:13px;color:var(--muted)" data-sk="pDeleteAccHint">Permanently delete your account and all data</span>
-      <a class="btn ghost danger" href="../Auth/delete.html" data-sk="pDeleteAcc">Delete account</a>
+      <a class="btn danger-solid" href="../Auth/delete.html" data-sk="pDeleteAcc">Delete account</a>
     </div>
   </section>
 </main>
