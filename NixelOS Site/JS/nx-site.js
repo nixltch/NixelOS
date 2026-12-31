@@ -10,19 +10,59 @@
 
   var css = [
     '.toplink:has(>svg:only-child){padding:8px;margin:-8px}',
-    '.news-card,.user-card,.chat-msg,.os-card,.faq-post,.hl-card,.cl-group{contain:layout style}',
+    '.news-card,.user-card,.chat-msg,.os-card,.faq-post,.hl-card,.cl-group,.download-card,.status-card{contain:layout style}',
     '.news-card,.user-card,.faq-post{content-visibility:auto;contain-intrinsic-size:auto 260px}',
+    '.topbar,#particles,.menu-scrim,.nx-modal-card{transform:translate3d(0,0,0);backface-visibility:hidden}',
+    'body::before{will-change:transform}',
     '.side-menu:not(.is-open),.nx-modal-bg:not(.open),.nx-rules-overlay:not(.on){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
     ':root[data-opt="max"] #particles{display:none!important}',
+    ':root[data-opt="max"] body::before{animation:none!important}',
     ':root[data-opt="max"] *,:root[data-opt="max"] *::before,:root[data-opt="max"] *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}',
     ':root[data-opt="max"] .reveal,:root[data-opt="max"] .reveal-auto,:root[data-opt="max"] .page-heading,:root[data-opt="max"] .intro,:root[data-opt="max"] .download-card,:root[data-opt="max"] .telegram-note{opacity:1!important;transform:none!important;filter:none!important}',
     ':root[data-opt="high"] #particles{display:none!important}',
+    ':root[data-opt="high"] body::before{animation:none!important}',
     ':root[data-opt="high"] *,:root[data-opt="high"] *::before,:root[data-opt="high"] *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important}',
     ':root[data-opt="high"] .topbar,:root[data-opt="high"] .side-menu,:root[data-opt="high"] .chat-card,:root[data-opt="high"] .download-card,:root[data-opt="high"] .news-card,:root[data-opt="high"] .os-card,:root[data-opt="high"] .status-card,:root[data-opt="high"] .nx-modal-bg,:root[data-opt="high"] .cselect-list{-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;box-shadow:none!important}',
     ':root[data-opt="med"] #particles{opacity:.28!important}',
     ':root[data-opt="med"] .topbar,:root[data-opt="med"] .side-menu,:root[data-opt="med"] .chat-card,:root[data-opt="med"] .download-card,:root[data-opt="med"] .news-card,:root[data-opt="med"] .os-card,:root[data-opt="med"] .status-card,:root[data-opt="med"] .cselect-list{-webkit-backdrop-filter:blur(7px)!important;backdrop-filter:blur(7px)!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}',
     ':root[data-opt="low"] #particles{opacity:.55!important}',
     ':root[data-opt="low"] .chat-card,:root[data-opt="low"] .download-card,:root[data-opt="low"] .news-card,:root[data-opt="low"] .os-card,:root[data-opt="low"] .status-card{-webkit-backdrop-filter:blur(11px)!important;backdrop-filter:blur(11px)!important}',
+
+    '.nx-toggle-slot{display:inline-block;width:44px;height:44px;flex:0 0 auto;pointer-events:none;visibility:hidden}',
+    '.menu-toggle.nx-liquid-toggle{position:fixed!important;z-index:52!important;margin:0!important;width:44px!important;height:44px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.16);background:rgba(20,22,36,.72);color:var(--text,#f5f5f7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.22);transition:background 220ms ease,border-color 220ms ease,box-shadow 220ms ease,transform 200ms cubic-bezier(.2,.8,.2,1)!important;transform:translate3d(0,0,0)}',
+    ':root[data-theme="light"] .menu-toggle.nx-liquid-toggle{border-color:rgba(20,24,60,.16);background:rgba(248,250,255,.86);box-shadow:0 4px 16px rgba(20,24,60,.12)}',
+    '.menu-toggle.nx-liquid-toggle:hover{background:rgba(128,112,255,.2);border-color:rgba(150,140,255,.45)}',
+    '.menu-toggle.nx-liquid-toggle:active{transform:translate3d(0,0,0) scale(.92)!important}',
+    '.menu-toggle.nx-liquid-toggle.nx-merged,.menu-toggle.nx-liquid-toggle[aria-expanded="true"]{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
+    '.menu-toggle.nx-liquid-toggle.nx-merged:hover,.menu-toggle.nx-liquid-toggle[aria-expanded="true"]:hover{background:transparent!important;border-color:transparent!important;transform:translate3d(0,0,0) scale(1.08)!important}',
+    '.nx-burger{position:relative;display:block;width:20px;height:16px;pointer-events:none}',
+    '.nx-burger span{position:absolute;left:0;width:100%;height:2px;border-radius:999px;background:currentColor;transform-origin:center;transition:transform 320ms cubic-bezier(.22,1,.36,1),opacity 200ms ease,top 320ms cubic-bezier(.22,1,.36,1);will-change:transform,opacity}',
+    '.nx-burger span:nth-child(1){top:1px}',
+    '.nx-burger span:nth-child(2){top:7px}',
+    '.nx-burger span:nth-child(3){top:13px}',
+    '.menu-toggle[aria-expanded="true"] .nx-burger span:nth-child(1){top:7px;transform:rotate(45deg)}',
+    '.menu-toggle[aria-expanded="true"] .nx-burger span:nth-child(2){opacity:0;transform:scaleX(0)}',
+    '.menu-toggle[aria-expanded="true"] .nx-burger span:nth-child(3){top:7px;transform:rotate(-45deg)}',
+
+    '.nx-menu-goo{position:fixed;inset:0;width:100vw;height:100dvh;z-index:41;pointer-events:none;display:none;overflow:visible;transform:translate3d(0,0,0)}',
+    '.nx-menu-goo.is-active{display:block}',
+    '.nx-menu-goo-path{fill:rgba(18,20,34,.92);stroke:rgba(255,255,255,.15);stroke-width:1.25;filter:drop-shadow(-18px 0 32px rgba(0,0,0,.42))}',
+    ':root[data-theme="light"] .nx-menu-goo-path{fill:rgba(248,250,255,.94);stroke:rgba(20,24,60,.14);filter:drop-shadow(-18px 0 32px rgba(20,24,60,.18))}',
+    ':root[data-opt="high"] .nx-menu-goo-path,:root[data-opt="max"] .nx-menu-goo-path{filter:none}',
+
+    '.side-menu.nx-liquid-menu{z-index:42!important;border-radius:28px 0 0 28px!important;border-left:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;transition:opacity 200ms ease,visibility 260ms ease!important;will-change:opacity}',
+    '.side-menu.nx-liquid-menu:not(.is-open){opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
+    '.side-menu.nx-liquid-menu.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}',
+    '.side-menu.nx-liquid-menu .menu-close{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;border:0!important}',
+    '.side-menu.nx-liquid-menu .menu-head{padding-right:52px}',
+    '.side-menu.nx-liquid-menu .nx-m-item{opacity:0;transform:translate3d(28px,0,0);transition:opacity 300ms cubic-bezier(.2,.85,.25,1),transform 340ms cubic-bezier(.2,.85,.25,1);will-change:transform,opacity}',
+    '.side-menu.nx-liquid-menu.is-open .nx-m-item{opacity:1;transform:translate3d(0,0,0);transition-delay:var(--nx-md,0ms)}',
+    '.side-menu.nx-liquid-menu:not(.is-open) .nx-m-item{transition-duration:150ms;transition-delay:0ms!important}',
+    ':root[data-opt="max"] .side-menu.nx-liquid-menu{background:rgba(18,20,34,.96)!important;border-left:1px solid rgba(255,255,255,.15)!important}',
+    ':root[data-opt="max"][data-theme="light"] .side-menu.nx-liquid-menu{background:rgba(248,250,255,.97)!important;border-left:1px solid rgba(20,24,60,.15)!important}',
+    ':root[data-opt="max"] .side-menu.nx-liquid-menu .nx-m-item{opacity:1!important;transform:none!important}',
+    ':root[data-opt="max"] .nx-menu-goo{display:none!important}',
+
     '.nx-set-row.nx-row-col{flex-direction:column;align-items:stretch;gap:10px}',
     '.nx-opt-seg{width:100%;justify-content:space-between}',
     '.nx-opt-seg button{flex:1 1 0;justify-content:center;padding:7px 4px;font-size:11.5px}',
@@ -234,9 +274,9 @@
     { p: 1, l: 'en', s: 'Download NixelOS v0.3 Beta (Infinite Galaxy) latest image (.img), screenshots, and changelog.', w: 3 },
     { p: 1, l: 'ru', s: 'Скачать NixelOS v0.3 Beta (Infinite Galaxy) последний образ (.img), скриншоты и список изменений.', w: 3 },
     { p: 1, l: 'uk', s: 'Завантажити NixelOS v0.3 Beta (Infinite Galaxy) останній образ (.img), скріншоти та список змін.', w: 3 },
-    { p: 2, l: 'en', s: 'News: NixelOS updates, kernel, NXBoot UEFI support, NXMemDiag and NXDiagisk.', w: 3 },
-    { p: 2, l: 'ru', s: 'Новости: обновления NixelOS, ядро, загрузка NXBoot с UEFI, NXMemDiag и NXDiagisk.', w: 3 },
-    { p: 2, l: 'uk', s: 'Новини: оновлення NixelOS, ядро, завантаження NXBoot з UEFI, NXMemDiag і NXDiagisk.', w: 3 },
+    { p: 2, l: 'en', s: 'News: Latest NixelOS and NXBoot updates, releases and announcements.', w: 3 },
+    { p: 2, l: 'ru', s: 'Новости: последние обновления NixelOS и NXBoot, релизы и анонсы.', w: 3 },
+    { p: 2, l: 'uk', s: 'Новини: останні оновлення NixelOS і NXBoot, релізи та анонси.', w: 3 },
     { p: 3, l: 'en', s: 'FAQ: Frequently asked questions about installing, booting, and using NixelOS.', w: 3 },
     { p: 3, l: 'ru', s: 'FAQ: Частые вопросы об установке, запуске и использовании NixelOS.', w: 3 },
     { p: 3, l: 'uk', s: 'FAQ: Часті запитання про встановлення, запуск та використання NixelOS.', w: 3 },
@@ -249,7 +289,7 @@
   ];
 
   var SKIP_KEY = /^(nav|lang|open|close|back|theme|logo|menu|acc|foot|aria|or|sClose|sDel)/i;
-  var CACHE_KEY = 'nx-search-v3';
+  var CACHE_KEY = 'nx-search-v4';
 
   function lang() {
     var l = null;
@@ -299,30 +339,30 @@
       return;
     }
     _langAnimBusy = true;
-    var shown = { opacity: 1, transform: 'translateY(0)' };
-    var hidden = { opacity: 0, transform: 'translateY(-8px)' };
+    var shown = { opacity: 1, transform: 'translate3d(0,0,0)' };
+    var hidden = { opacity: 0, transform: 'translate3d(0,-8px,0)' };
     var outs = [], applied = false;
     try {
       outs = items.map(function (el) {
-        return el.animate([shown, hidden], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+        return el.animate([shown, hidden], { duration: 200, easing: 'ease-in', fill: 'forwards' });
       });
       await Promise.race([
         Promise.all(outs.map(function (a) { return a.finished; })),
-        new Promise(function (r) { setTimeout(r, 600); })
+        new Promise(function (r) { setTimeout(r, 500); })
       ]);
       applyFn();
       applied = true;
       var newItems = collectAnimItems();
       var ins = newItems.map(function (el, i) {
         return el.animate(
-          [{ opacity: 0, transform: 'translateY(10px)' }, shown],
-          { duration: 460, delay: Math.min(i * 28, 340), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
+          [{ opacity: 0, transform: 'translate3d(0,10px,0)' }, shown],
+          { duration: 400, delay: Math.min(i * 24, 300), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
         );
       });
       outs.forEach(function (a) { a.cancel(); });
       await Promise.race([
         Promise.all(ins.map(function (a) { return a.finished; })),
-        new Promise(function (r) { setTimeout(r, 1400); })
+        new Promise(function (r) { setTimeout(r, 1200); })
       ]);
     } catch (e) {
       outs.forEach(function (a) { a.cancel(); });
@@ -762,7 +802,9 @@
     settingsTriggerSpan = btn.querySelector('span');
     btn.addEventListener('click', function () {
       var closeBtn = document.getElementById('menu-close');
-      if (closeBtn) closeBtn.click();
+      var scrim = document.getElementById('menu-scrim');
+      if (scrim) scrim.click();
+      else if (closeBtn) closeBtn.click();
       var m = ensureSettingsModal();
       syncSettingsModal();
       requestAnimationFrame(function () {
@@ -772,6 +814,210 @@
       });
     });
     nav.appendChild(btn);
+  }
+
+  function initNxLiquidMenu() {
+    var toggle = document.getElementById('menu-toggle');
+    var menu = document.getElementById('site-menu');
+    if (!toggle || !menu || toggle.dataset.nxLiquid) return;
+    toggle.dataset.nxLiquid = '1';
+
+    var slot = document.createElement('span');
+    slot.className = 'nx-toggle-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    toggle.parentNode.insertBefore(slot, toggle);
+    document.body.appendChild(toggle);
+
+    toggle.classList.add('nx-liquid-toggle');
+    toggle.innerHTML = '<span class="nx-burger" aria-hidden="true"><span></span><span></span><span></span></span>';
+    menu.classList.add('nx-liquid-menu');
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'nx-menu-goo');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('class', 'nx-menu-goo-path');
+    svg.appendChild(path);
+    menu.parentNode.insertBefore(svg, menu);
+
+    var bx = 0, by = 0, br = 22, W = window.innerWidth, H = window.innerHeight, pw = 320;
+
+    function syncSlot() {
+      var r = slot.getBoundingClientRect();
+      W = window.innerWidth || 1;
+      H = window.innerHeight || 1;
+      if (r.width > 0) {
+        toggle.style.left = r.left + 'px';
+        toggle.style.top = r.top + 'px';
+        bx = r.left + r.width * 0.5;
+        by = r.top + r.height * 0.5;
+        br = r.width * 0.5;
+      }
+      pw = menu.offsetWidth || (W >= 769 ? W * 0.33333 : W * 0.78);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    }
+
+    function tagMenuItems() {
+      var items = [];
+      var head = menu.querySelector('.menu-head');
+      if (head) items.push(head);
+      menu.querySelectorAll('.menu-links > *').forEach(function (el) { items.push(el); });
+      var themeRow = menu.querySelector('.menu-theme');
+      if (themeRow) items.push(themeRow);
+      var langRow = menu.querySelector('.menu-languages');
+      if (langRow) items.push(langRow);
+      items.forEach(function (el, idx) {
+        el.classList.add('nx-m-item');
+        el.style.setProperty('--nx-md', (110 + idx * 45) + 'ms');
+      });
+    }
+
+    function smoothstep(a, b, x) {
+      var t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function buildPath(p) {
+      var R = 28;
+      var xEdge = W + 6 - p * (pw + 6);
+      var d = xEdge - bx;
+      var topY = 0;
+      var botY = H;
+
+      if (d > br + 24) {
+        toggle.classList.remove('nx-merged');
+        return 'M ' + (W + 8) + ' ' + topY +
+          ' L ' + (xEdge + R) + ' ' + topY +
+          ' Q ' + xEdge + ' ' + topY + ' ' + xEdge + ' ' + R +
+          ' L ' + xEdge + ' ' + (botY - R) +
+          ' Q ' + xEdge + ' ' + botY + ' ' + (xEdge + R) + ' ' + botY +
+          ' L ' + (W + 8) + ' ' + botY + ' Z';
+      }
+
+      if (d > -br) {
+        toggle.classList.add('nx-merged');
+        var attach = smoothstep(br + 24, br - 4, d);
+        var spread = br + 22 + (1 - attach) * 14;
+        var y1 = Math.max(R, by - spread);
+        var y2 = Math.min(botY - R, by + spread);
+        var pull = Math.max(0, d) * 0.55;
+        var c1y = by - br * (1.28 - 0.18 * attach);
+        var c2y = by + br * (1.28 - 0.18 * attach);
+        var cxTip = bx + (1 - attach) * (xEdge - bx) * 0.32;
+        var rEff = br * (0.94 + 0.06 * attach);
+        var arcCtrlX = cxTip + rEff * 0.35 + pull * 0.45;
+        return 'M ' + (W + 8) + ' ' + topY +
+          ' L ' + (xEdge + R) + ' ' + topY +
+          ' Q ' + xEdge + ' ' + topY + ' ' + xEdge + ' ' + R +
+          ' L ' + xEdge + ' ' + y1 +
+          ' C ' + xEdge + ' ' + c1y + ' ' + arcCtrlX + ' ' + (by - rEff) + ' ' + cxTip + ' ' + (by - rEff) +
+          ' A ' + rEff + ' ' + rEff + ' 0 0 0 ' + cxTip + ' ' + (by + rEff) +
+          ' C ' + arcCtrlX + ' ' + (by + rEff) + ' ' + xEdge + ' ' + c2y + ' ' + xEdge + ' ' + y2 +
+          ' L ' + xEdge + ' ' + (botY - R) +
+          ' Q ' + xEdge + ' ' + botY + ' ' + (xEdge + R) + ' ' + botY +
+          ' L ' + (W + 8) + ' ' + botY + ' Z';
+      }
+
+      toggle.classList.add('nx-merged');
+      var tail = smoothstep(-br - 40, -br, d);
+      if (tail > 0.005) {
+        var bump = br * 0.52 * tail;
+        var spread2 = br + 26;
+        var y1b = Math.max(R, by - spread2);
+        var y2b = Math.min(botY - R, by + spread2);
+        var peakX = xEdge - bump;
+        return 'M ' + (W + 8) + ' ' + topY +
+          ' L ' + (xEdge + R) + ' ' + topY +
+          ' Q ' + xEdge + ' ' + topY + ' ' + xEdge + ' ' + R +
+          ' L ' + xEdge + ' ' + y1b +
+          ' C ' + xEdge + ' ' + (by - br * 0.7) + ' ' + peakX + ' ' + (by - br * 0.65) + ' ' + peakX + ' ' + by +
+          ' C ' + peakX + ' ' + (by + br * 0.65) + ' ' + xEdge + ' ' + (by + br * 0.7) + ' ' + xEdge + ' ' + y2b +
+          ' L ' + xEdge + ' ' + (botY - R) +
+          ' Q ' + xEdge + ' ' + botY + ' ' + (xEdge + R) + ' ' + botY +
+          ' L ' + (W + 8) + ' ' + botY + ' Z';
+      }
+
+      return 'M ' + (W + 8) + ' ' + topY +
+        ' L ' + (xEdge + R) + ' ' + topY +
+        ' Q ' + xEdge + ' ' + topY + ' ' + xEdge + ' ' + R +
+        ' L ' + xEdge + ' ' + (botY - R) +
+        ' Q ' + xEdge + ' ' + botY + ' ' + (xEdge + R) + ' ' + botY +
+        ' L ' + (W + 8) + ' ' + botY + ' Z';
+    }
+
+    var prog = 0, target = 0, animId = 0, startTs = 0, startProg = 0;
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    function renderFrame(p) {
+      path.setAttribute('d', buildPath(p));
+    }
+
+    function step(ts) {
+      if (!startTs) startTs = ts;
+      var dur = target === 1 ? 420 : 340;
+      var raw = Math.min(1, (ts - startTs) / dur);
+      var eased = target === 1 ? easeOutCubic(raw) : easeInOutCubic(raw);
+      prog = startProg + (target - startProg) * eased;
+      renderFrame(prog);
+      if (raw < 1) {
+        animId = requestAnimationFrame(step);
+      } else {
+        animId = 0;
+        prog = target;
+        if (prog === 0) {
+          svg.classList.remove('is-active');
+          toggle.classList.remove('nx-merged');
+        } else {
+          renderFrame(1);
+        }
+        if (typeof window.nxPauseParticles === 'function') window.nxPauseParticles(false);
+      }
+    }
+
+    function animateTo(open) {
+      syncSlot();
+      tagMenuItems();
+      target = open ? 1 : 0;
+      var instant = getOptLevel() === 'max' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (animId) { cancelAnimationFrame(animId); animId = 0; }
+      if (instant) {
+        prog = target;
+        if (open) {
+          svg.classList.add('is-active');
+          renderFrame(1);
+          toggle.classList.add('nx-merged');
+        } else {
+          svg.classList.remove('is-active');
+          toggle.classList.remove('nx-merged');
+        }
+        return;
+      }
+      svg.classList.add('is-active');
+      startProg = prog;
+      startTs = 0;
+      if (typeof window.nxPauseParticles === 'function') window.nxPauseParticles(true);
+      animId = requestAnimationFrame(step);
+    }
+
+    var lastOpen = menu.classList.contains('is-open');
+    new MutationObserver(function () {
+      var isOpen = menu.classList.contains('is-open');
+      if (isOpen !== lastOpen) {
+        lastOpen = isOpen;
+        animateTo(isOpen);
+      }
+    }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+
+    window.addEventListener('resize', function () {
+      syncSlot();
+      if (prog > 0) renderFrame(prog);
+    }, { passive: true });
+    window.addEventListener('load', syncSlot);
+    syncSlot();
+    tagMenuItems();
   }
 
   var oobeModal = null, oobeStep = 0;
@@ -945,6 +1191,200 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
+  function initNxParticlesWebGL(canvas) {
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }) ||
+           canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
+    } catch (e) { return false; }
+    if (!gl) return false;
+
+    var vsSrc =
+      'attribute vec2 a_pos;' +
+      'attribute vec2 a_vel;' +
+      'attribute float a_size;' +
+      'attribute float a_alpha;' +
+      'attribute vec3 a_color;' +
+      'uniform vec2 u_res;' +
+      'uniform float u_time;' +
+      'uniform float u_dpr;' +
+      'varying float v_alpha;' +
+      'varying vec3 v_color;' +
+      'void main(){' +
+        'vec2 pad = vec2(24.0);' +
+        'vec2 span = u_res + pad * 2.0;' +
+        'vec2 pos = mod(a_pos + a_vel * u_time + pad, span) - pad;' +
+        'vec2 clip = (pos / u_res) * 2.0 - 1.0;' +
+        'gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);' +
+        'gl_PointSize = a_size * u_dpr;' +
+        'v_alpha = a_alpha;' +
+        'v_color = a_color;' +
+      '}';
+
+    var fsSrc =
+      'precision mediump float;' +
+      'varying float v_alpha;' +
+      'varying vec3 v_color;' +
+      'void main(){' +
+        'vec2 d = gl_PointCoord - vec2(0.5);' +
+        'float r = length(d) * 2.0;' +
+        'if(r > 1.0) discard;' +
+        'float fall = exp(-r * r * 3.8) * (1.0 - r * r);' +
+        'float a = fall * v_alpha;' +
+        'gl_FragColor = vec4(v_color * a, a);' +
+      '}';
+
+    function compile(type, src) {
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+      return sh;
+    }
+
+    var vs = compile(gl.VERTEX_SHADER, vsSrc);
+    var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+    gl.useProgram(prog);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+
+    var stride = 9 * 4;
+    var locPos = gl.getAttribLocation(prog, 'a_pos');
+    var locVel = gl.getAttribLocation(prog, 'a_vel');
+    var locSize = gl.getAttribLocation(prog, 'a_size');
+    var locAlpha = gl.getAttribLocation(prog, 'a_alpha');
+    var locColor = gl.getAttribLocation(prog, 'a_color');
+    var uRes = gl.getUniformLocation(prog, 'u_res');
+    var uTime = gl.getUniformLocation(prog, 'u_time');
+    var uDpr = gl.getUniformLocation(prog, 'u_dpr');
+
+    gl.enableVertexAttribArray(locPos);
+    gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(locVel);
+    gl.vertexAttribPointer(locVel, 2, gl.FLOAT, false, stride, 8);
+    gl.enableVertexAttribArray(locSize);
+    gl.vertexAttribPointer(locSize, 1, gl.FLOAT, false, stride, 16);
+    gl.enableVertexAttribArray(locAlpha);
+    gl.vertexAttribPointer(locAlpha, 1, gl.FLOAT, false, stride, 20);
+    gl.enableVertexAttribArray(locColor);
+    gl.vertexAttribPointer(locColor, 3, gl.FLOAT, false, stride, 24);
+
+    var palette = [
+      [79 / 255, 111 / 255, 1],
+      [147 / 255, 91 / 255, 1],
+      [73 / 255, 177 / 255, 1]
+    ];
+
+    var width = 0, height = 0, lastW = 0, lastH = 0, count = 0;
+    var rafId = 0, extPaused = false, elapsed = 0, lastTs = 0;
+    var isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.25 : 1.5);
+    var frameStep = isCoarse ? (1000 / 30) : (1000 / 45);
+
+    function shouldRun() {
+      if (document.hidden || extPaused) return false;
+      var opt = getOptLevel();
+      if (opt === 'max' || opt === 'high') return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      return true;
+    }
+
+    function resize(force) {
+      var w = window.innerWidth || 1;
+      var h = window.innerHeight || 1;
+      if (!force && isCoarse && w === lastW && Math.abs(h - lastH) < 110) return;
+      lastW = w;
+      lastH = h;
+      width = w;
+      height = h;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, w, h);
+      gl.uniform1f(uDpr, dpr);
+
+      var maxCount = isCoarse ? 26 : 42;
+      count = Math.min(maxCount, Math.max(16, Math.floor(w / 32)));
+      var data = new Float32Array(count * 9);
+      for (var i = 0; i < count; i++) {
+        var o = i * 9;
+        var col = palette[i % palette.length];
+        data[o] = Math.random() * w;
+        data[o + 1] = Math.random() * h;
+        data[o + 2] = ((Math.random() - 0.5) * 0.22) * 60;
+        data[o + 3] = -(0.12 + Math.random() * 0.36) * 60;
+        data[o + 4] = 28 + Math.random() * 34;
+        data[o + 5] = 0.14 + Math.random() * 0.32;
+        data[o + 6] = col[0];
+        data[o + 7] = col[1];
+        data[o + 8] = col[2];
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    }
+
+    function stop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function tick(ts) {
+      if (!shouldRun()) { rafId = 0; return; }
+      rafId = requestAnimationFrame(tick);
+      if (lastTs && (ts - lastTs) < frameStep) return;
+      var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
+      lastTs = ts;
+      elapsed += dt;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uTime, elapsed);
+      gl.drawArrays(gl.POINTS, 0, count);
+    }
+
+    function start() {
+      if (!shouldRun()) {
+        stop();
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return;
+      }
+      if (!rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    window.nxPauseParticles = function (paused) {
+      extPaused = !!paused;
+      if (extPaused) stop();
+      else start();
+    };
+
+    var rTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(function () { resize(false); }, 160);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    window.addEventListener('nixelos-optchange', start);
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); }, false);
+    canvas.addEventListener('webglcontextrestored', function () { resize(true); start(); }, false);
+    resize(true);
+    start();
+    return true;
+  }
+
   function initNxParticles() {
     var canvas = document.getElementById('particles');
     if (!canvas) {
@@ -954,6 +1394,8 @@
       canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78';
       document.body.insertBefore(canvas, document.body.firstChild);
     }
+    if (initNxParticlesWebGL(canvas)) return;
+
     var ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
     if (!ctx) return;
 
@@ -1023,17 +1465,11 @@
     }
 
     function stop() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     }
 
     function tick(ts) {
-      if (!shouldRun()) {
-        rafId = 0;
-        return;
-      }
+      if (!shouldRun()) { rafId = 0; return; }
       rafId = requestAnimationFrame(tick);
       if (lastTs && (ts - lastTs) < frameStep) return;
       var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : (frameStep / 1000);
@@ -1085,6 +1521,7 @@
     initNxParticles();
     mountSearch();
     mountSettingsTab();
+    initNxLiquidMenu();
     bindGlobalSync();
     highlight();
     maybeMountOobe();
