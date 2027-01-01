@@ -1,0 +1,54 @@
+ENG
+NixelOS v0.3 Beta (Infinite Galaxy) - Build 027.
+Features of this update: Pre-Updated OTA.
+
+What's new?
+
+Added:
+• New app! - File Manager.
+• Added top panels in apps
+• Vulkan acceleration.
+
+Changed:
+• Fixed critical bugs.
+• Optimized OS
+• Updated UI: Blur in menu and fast panel
+
+Deleted:
+–
+
+UKR
+NixelOS v0.3 Beta (Infinite Galaxy) — Build 027.
+Особливості цього оновлення: попередньо оновлене OTA.
+
+Що нового?
+
+Додано:
+• Новий застосунок! — Файловий менеджер.
+• Додано верхні панелі в застосунках
+
+Змінено:
+• Виправлено критичні помилки.
+• Оптимізовано ОС
+• Оновлено інтерфейс: розмиття в меню та швидкій панелі
+
+Видалено:
+–
+
+RUS
+NixelOS v0.3 Beta (Infinite Galaxy) — Build 027.
+Особенности этого обновления: предварительно обновлённое OTA.
+
+Что нового?
+
+Добавлено:
+• Новое приложение! — Файловый менеджер.
+• Добавлены верхние панели в приложениях
+
+Изменено:
+• Исправлены критические ошибки.
+• Оптимизирована ОС
+• Обновлён интерфейс: размытие в меню и быстрой панели
+
+Удалено:
+–
