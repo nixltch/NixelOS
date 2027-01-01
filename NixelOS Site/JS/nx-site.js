@@ -11,11 +11,12 @@
   var css = [
     '.toplink:has(>svg:only-child){padding:8px;margin:-8px}',
     '.news-card,.user-card,.chat-msg,.os-card,.faq-post,.hl-card,.cl-group,.download-card,.status-card{contain:layout style}',
-    '.news-card,.user-card,.faq-post{content-visibility:auto;contain-intrinsic-size:auto 260px}',
-    '.topbar,#particles,.menu-scrim,.nx-modal-card{transform:translate3d(0,0,0);backface-visibility:hidden}',
+    '#particles{transform:translate3d(0,0,0);backface-visibility:hidden}',
     'body::before{will-change:transform}',
     '.side-menu:not(.is-open),.nx-modal-bg:not(.open),.nx-rules-overlay:not(.on){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
     ':root[data-opt="max"] #particles{display:none!important}',
+    ':root[data-opt="max"] .side-menu{background:#141728!important}',
+    ':root[data-opt="max"][data-theme="light"] .side-menu{background:#f4f6ff!important}',
     ':root[data-opt="max"] body::before{animation:none!important}',
     ':root[data-opt="max"] *,:root[data-opt="max"] *::before,:root[data-opt="max"] *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}',
     ':root[data-opt="max"] .reveal,:root[data-opt="max"] .reveal-auto,:root[data-opt="max"] .page-heading,:root[data-opt="max"] .intro,:root[data-opt="max"] .download-card,:root[data-opt="max"] .telegram-note{opacity:1!important;transform:none!important;filter:none!important}',
@@ -577,8 +578,8 @@
 
   function mountSearch() {
     var header = document.querySelector('header');
-    var toggle = document.getElementById('menu-toggle');
-    if (!header || !toggle || document.getElementById('nx-search')) return;
+    var toggle = header.querySelector('.nx-toggle-slot') || header.querySelector('#menu-toggle') || document.getElementById('menu-toggle');
+    if (!header || !toggle || !header.contains(toggle) || document.getElementById('nx-search')) return;
     var anchor = toggle.closest('.top-actions') || toggle;
     var wrap = document.createElement('div');
     wrap.className = 'nx-search';
