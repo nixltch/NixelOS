@@ -356,7 +356,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',chrome);
 })();
 </script>
-<script src="../JS/nx-site.js?v=8"></script>
+<script src="../JS/nx-site.js?v=9"></script>
 <link rel="preconnect" href="https://pmxbgdggupaznjnclpad.supabase.co" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <style id="nx-water-menu-css">
@@ -380,18 +380,20 @@ window.addEventListener('load',chrome);
 .menu-toggle[aria-expanded="true"] .nx-burger span:nth-child(3),.menu-toggle.nx-merged .nx-burger span:nth-child(3){top:7px;transform:rotate(-45deg)}
 .nx-water-svg{position:fixed;inset:0;width:100vw;height:100dvh;z-index:41;pointer-events:none;display:none;overflow:visible}
 .nx-water-svg.is-active{display:block}
-.side-menu{z-index:42!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;border-radius:28px 0 0 28px!important;background:rgba(16,19,34,.66)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;border-left:1px solid rgba(255,255,255,.16)!important;box-shadow:-18px 0 48px rgba(0,0,0,.42)!important;transform:translate3d(100%,0,0)!important;transition:none!important;will-change:transform,opacity}
+.side-menu{z-index:42!important;opacity:0;visibility:hidden;pointer-events:none;border-radius:28px 0 0 28px!important;background:rgba(16,19,34,.66)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;border-left:1px solid rgba(255,255,255,.16)!important;box-shadow:-18px 0 48px rgba(0,0,0,.42)!important;transform:translate3d(100%,0,0);transition:none!important;will-change:transform,opacity}
 :root[data-theme="light"] .side-menu{background:rgba(246,248,255,.72)!important;border-left:1px solid rgba(20,24,60,.14)!important;box-shadow:-18px 0 48px rgba(20,24,60,.16)!important}
 .side-menu.nx-shown{visibility:visible!important}
-.side-menu.is-open{pointer-events:auto!important}
+.side-menu.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0)}
 .side-menu .menu-close{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;border:0!important}
 .side-menu .menu-head{padding-right:52px}
 .side-menu .nx-m-item{opacity:0;transform:translate3d(30px,0,0);transition:opacity 420ms cubic-bezier(.2,.85,.25,1),transform 460ms cubic-bezier(.2,.85,.25,1);will-change:transform,opacity}
 .side-menu.is-open .nx-m-item{opacity:1;transform:translate3d(0,0,0);transition-delay:var(--nx-md,0ms)}
 .side-menu:not(.is-open) .nx-m-item{transition-duration:200ms;transition-delay:0ms!important}
 :root[data-opt="max"] .nx-water-svg{display:none!important}
-:root[data-opt="max"] .side-menu{transition:transform 260ms ease,opacity 220ms ease,visibility 260ms ease!important}
-:root[data-opt="max"] .side-menu.is-open{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0)!important}
+:root[data-opt="max"] .side-menu{background:#141728!important}
+:root[data-opt="max"][data-theme="light"] .side-menu{background:#f4f6ff!important}
+:root[data-opt="max"] .side-menu.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate3d(0,0,0)!important}
+:root[data-opt="max"] .side-menu:not(.is-open){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate3d(100%,0,0)!important}
 :root[data-opt="max"] .side-menu .nx-m-item{opacity:1!important;transform:none!important}
 </style>
 </head>
@@ -426,6 +428,7 @@ window.addEventListener('load',chrome);
 <script>(function(){
 var t=document.getElementById('menu-toggle'),m=document.getElementById('site-menu'),svg=document.getElementById('nx-water-svg'),g=document.getElementById('nx-water-g'),c=document.getElementById('nx-water-c'),r=document.getElementById('nx-water-r');
 if(!t||!m||!svg||!g||!c||!r)return;
+var hdr=t.closest('header');
 var slot=document.createElement('span');
 slot.className='nx-toggle-slot';
 slot.setAttribute('aria-hidden','true');
@@ -465,10 +468,21 @@ function tagItems(){
     list[j].style.setProperty('--nx-md',(220+j*55)+'ms');
   }
 }
+function clearInlineMenu(){
+  m.style.removeProperty('transform');
+  m.style.removeProperty('opacity');
+}
 syncPos();tagItems();
 window.addEventListener('resize',syncPos,{passive:true});
 window.addEventListener('scroll',syncPos,{passive:true});
+window.addEventListener('load',syncPos);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncPos);
+if(typeof ResizeObserver==='function'){
+  var ro=new ResizeObserver(syncPos);
+  ro.observe(slot);
+  if(hdr)ro.observe(hdr);
+}
+if(hdr)new MutationObserver(syncPos).observe(hdr,{childList:true,subtree:true});
 var prog=0,target=0,startP=0,startTs=0,raf=0,wasOpen=m.classList.contains('is-open');
 function ease(x){return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
 function render(p){
@@ -494,25 +508,31 @@ function tick(ts){
     raf=requestAnimationFrame(tick);
   }else{
     raf=0;prog=target;
+    svg.classList.remove('is-active');
+    clearInlineMenu();
     if(prog===1){
-      svg.classList.remove('is-active');
-      m.style.setProperty('transform','translate3d(0,0,0)','important');
-      m.style.setProperty('opacity','1','important');
+      m.classList.add('nx-shown');
       t.classList.remove('nx-animating');
       t.classList.add('nx-merged');
     }else{
-      svg.classList.remove('is-active');
       m.classList.remove('nx-shown');
-      m.style.setProperty('transform','translate3d(100%,0,0)','important');
-      m.style.setProperty('opacity','0','important');
       t.classList.remove('nx-animating','nx-merged');
     }
     if(typeof window.nxPauseParticles==='function')window.nxPauseParticles(false);
   }
 }
 function animateTo(open){
-  if(document.documentElement.getAttribute('data-opt')==='max')return;
   syncPos();tagItems();
+  if(document.documentElement.getAttribute('data-opt')==='max'){
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    prog=open?1:0;target=prog;
+    svg.classList.remove('is-active');
+    clearInlineMenu();
+    m.classList.toggle('nx-shown',open);
+    t.classList.remove('nx-animating');
+    t.classList.toggle('nx-merged',open);
+    return;
+  }
   target=open?1:0;
   startP=prog;
   startTs=0;
@@ -524,6 +544,18 @@ function animateTo(open){
   render(prog);
   if(!raf)raf=requestAnimationFrame(tick);
 }
+new MutationObserver(function(){
+  if(document.documentElement.getAttribute('data-opt')==='max'){
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    svg.classList.remove('is-active');
+    clearInlineMenu();
+    var op=m.classList.contains('is-open');
+    prog=op?1:0;target=prog;
+    m.classList.toggle('nx-shown',op);
+    t.classList.remove('nx-animating');
+    t.classList.toggle('nx-merged',op);
+  }
+}).observe(document.documentElement,{attributes:true,attributeFilter:['data-opt']});
 new MutationObserver(function(){
   var open=m.classList.contains('is-open');
   if(open===wasOpen)return;
