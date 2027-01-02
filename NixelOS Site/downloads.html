@@ -420,7 +420,7 @@ if(nl)new MutationObserver(tagItems).observe(nl,{childList:true});
 <main>
   <section class="dl-hero" aria-labelledby="release-title">
     <div class="dl-kicker"><span class="dl-kicker-dot" aria-hidden="true"></span><span data-i18n="latestBadge">Latest Release</span></div>
-    <h1 class="dl-title" id="release-title">NixelOS v0.3 Beta (Infinite Galaxy) - Build 026</h1>
+    <h1 class="dl-title" id="release-title">NixelOS</h1>
     <p class="dl-features" id="release-features"></p>
     <div class="dl-actions">
       <a class="dl-btn" id="download-btn" href="https://github.com/nixltch/NixelOS/releases/download/nos-download/NixelOS-V03-Latest.img">
@@ -650,20 +650,25 @@ function esc(s) {
 }
 
 function parseWhatsNew(text) {
-  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
-  const langMap = { ENG: 'en', EN: 'en', UKR: 'uk', UA: 'uk', UK: 'uk', RUS: 'ru', RU: 'ru' };
+  const clean = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const lines = clean.split('\n');
+  const langMap = { ENG: 'en', EN: 'en', ENGLISH: 'en', UKR: 'uk', UA: 'uk', UK: 'uk', UKRAINIAN: 'uk', RUS: 'ru', RU: 'ru', RUSSIAN: 'ru' };
   const buckets = {};
   let active = null;
 
   for (let i = 0; i < lines.length; i++) {
     const trimmed = lines[i].trim();
-    const upper = trimmed.toUpperCase();
-    if (langMap[upper]) {
-      active = langMap[upper];
+    const key = trimmed.replace(/^[\[\(\-=*#\s]+|[\]\)\-=*#:\s]+$/g, '').toUpperCase();
+    if (langMap[key] && trimmed.length <= 20) {
+      active = langMap[key];
       if (!buckets[active]) buckets[active] = [];
       continue;
     }
     if (active) buckets[active].push(lines[i]);
+  }
+
+  if (!Object.keys(buckets).length && clean.trim()) {
+    buckets.en = lines.slice();
   }
 
   const result = {};
@@ -691,7 +696,7 @@ function parseWhatsNew(text) {
         const label = line.replace(/:$/, '').trim();
         let kind = 'other';
         if (/^(added|додано|добавлено)/i.test(label)) kind = 'added';
-        else if (/^(changed|updated|змінено|оновлено|изменено|обновлено)/i.test(label)) kind = 'changed';
+        else if (/^(changed|updated|fixed|змінено|оновлено|виправлено|изменено|обновлено|исправлено)/i.test(label)) kind = 'changed';
         else if (/^(deleted|removed|видалено|удалено)/i.test(label)) kind = 'deleted';
         currentGroup = { label, kind, items: [] };
         groups.push(currentGroup);
@@ -703,6 +708,13 @@ function parseWhatsNew(text) {
         if (cleanItem) currentGroup.items.push(cleanItem);
       } else if (!features) {
         features = line;
+      } else {
+        if (!currentGroup) {
+          currentGroup = { label: code === 'uk' ? 'Зміни' : code === 'ru' ? 'Изменения' : 'Changes', kind: 'other', items: [] };
+          groups.push(currentGroup);
+        }
+        const cleanItem = line.replace(/^[•\-–—*]\s*/, '').trim();
+        if (cleanItem) currentGroup.items.push(cleanItem);
       }
     }
     result[code] = { title, features, groups };
@@ -843,7 +855,10 @@ async function fetchWhatsNewLive() {
   }
 
   const ts = Date.now();
-  const isValidTxt = txt => !!(txt && /(^|\n)\s*(ENG|UKR|RUS|UA|EN|RU)\s*(\n|$)/i.test(txt));
+  const looksLikeText = txt => {
+    const s = String(txt || '').replace(/^\uFEFF/, '').trim();
+    return s.length > 5 && !/^<!doctype html|^<html/i.test(s);
+  };
   const applyTxt = txt => {
     rawWhatsNew = txt;
     parsedRelease = parseWhatsNew(txt);
@@ -851,17 +866,58 @@ async function fetchWhatsNewLive() {
     renderReleaseInfo();
   };
 
-  const directRaw = [
-    'https://raw.githubusercontent.com/' + REPO + '/main/whats-new.txt?t=' + ts,
-    'https://raw.githubusercontent.com/' + REPO + '/main/NixelOS%20Site/whats-new.txt?t=' + ts
-  ];
+  const localNames = ['whats-new.txt', 'Whats-New.txt', 'changelog.txt', 'Changelog.txt'];
+  for (let i = 0; i < localNames.length; i++) {
+    try {
+      const res = await fetch('./' + encodeURIComponent(localNames[i]) + '?t=' + ts, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const txt = await res.text();
+      if (looksLikeText(txt)) { applyTxt(txt); return; }
+    } catch (e) {}
+  }
 
+  try {
+    const dirRes = await fetch('https://api.github.com/repos/' + REPO + '/contents/NixelOS%20Site?t=' + ts, {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (dirRes.ok) {
+      const items = await dirRes.json();
+      if (Array.isArray(items)) {
+        const txts = items.filter(x => x && x.type === 'file' && /\.txt$/i.test(x.name || '') && !/^robots\.txt$/i.test(x.name || ''));
+        txts.sort((a, b) => {
+          const score = n => (/whats.?new/i.test(n) ? 0 : /change/i.test(n) ? 1 : 2);
+          return score(a.name) - score(b.name);
+        });
+        for (let i = 0; i < txts.length; i++) {
+          const f = txts[i];
+          const tryUrls = [
+            './' + encodeURIComponent(f.name) + '?t=' + ts,
+            f.download_url ? f.download_url + '?t=' + ts : ''
+          ].filter(Boolean);
+          for (let j = 0; j < tryUrls.length; j++) {
+            try {
+              const r = await fetch(tryUrls[j], { cache: 'no-store' });
+              if (!r.ok) continue;
+              const txt = await r.text();
+              if (looksLikeText(txt)) { applyTxt(txt); return; }
+            } catch (e) {}
+          }
+        }
+      }
+    }
+  } catch (e) {}
+
+  const directRaw = [
+    'https://raw.githubusercontent.com/' + REPO + '/main/NixelOS%20Site/whats-new.txt?t=' + ts,
+    'https://raw.githubusercontent.com/' + REPO + '/main/whats-new.txt?t=' + ts
+  ];
   for (let i = 0; i < directRaw.length; i++) {
     try {
       const res = await fetch(directRaw[i], { cache: 'no-store' });
       if (!res.ok) continue;
       const txt = await res.text();
-      if (isValidTxt(txt)) { applyTxt(txt); return; }
+      if (looksLikeText(txt)) { applyTxt(txt); return; }
     } catch (e) {}
   }
 
@@ -873,7 +929,7 @@ async function fetchWhatsNewLive() {
     });
     if (apiRes.ok) {
       const rel = await apiRes.json();
-      if (rel && typeof rel.body === 'string' && isValidTxt(rel.body)) {
+      if (rel && typeof rel.body === 'string' && looksLikeText(rel.body)) {
         applyTxt(rel.body);
         return;
       }
@@ -887,15 +943,14 @@ async function fetchWhatsNewLive() {
   const proxyUrls = [
     'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(busted),
     'https://corsproxy.io/?url=' + encodeURIComponent(busted),
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(busted),
-    busted
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(busted)
   ];
   for (let i = 0; i < proxyUrls.length; i++) {
     try {
       const res = await fetch(proxyUrls[i], { cache: 'no-store' });
       if (!res.ok) continue;
       const txt = await res.text();
-      if (isValidTxt(txt)) { applyTxt(txt); return; }
+      if (looksLikeText(txt)) { applyTxt(txt); return; }
     } catch (e) {}
   }
 
