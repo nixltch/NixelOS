@@ -8,11 +8,14 @@ Added:
 • New app! - File Manager.
 • Added top panels in apps
 • Vulkan acceleration.
+• Recovery Settings
 
 Changed:
 • Fixed critical bugs.
 • Optimized OS
 • Updated UI: Blur in menu and fast panel
+• Fixed Black Screen after restart
+• Updated GoBackOS Stability
 
 Deleted:
 –
@@ -26,11 +29,14 @@ NixelOS v0.3 Beta (Infinite Galaxy) — Build 027.
 Додано:
 • Новий застосунок! — Файловий менеджер.
 • Додано верхні панелі в застосунках
+• Прискорення графіки Vulkan
 
 Змінено:
 • Виправлено критичні помилки.
 • Оптимізовано ОС
 • Оновлено інтерфейс: розмиття в меню та швидкій панелі
+• Виправлено чорний екран після перезапуску системи.
+• Оновлено стабільність GoBackOS
 
 Видалено:
 –
@@ -44,11 +50,14 @@ NixelOS v0.3 Beta (Infinite Galaxy) — Build 027.
 Добавлено:
 • Новое приложение! — Файловый менеджер.
 • Добавлены верхние панели в приложениях
+• Графическое ускорение Vulkan
 
 Изменено:
 • Исправлены критические ошибки.
 • Оптимизирована ОС
 • Обновлён интерфейс: размытие в меню и быстрой панели
+• Исправлено чёрный экран после перезагрузки
+• Обновлено стабильность GoBackOS
 
 Удалено:
 –
